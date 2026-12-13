@@ -1,6 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
+
+const composantes = [
+  ['Participatory diagnosis', 'Workshops in 12 communities to map sensitive areas, transhumance corridors and water points with residents.'],
+  ['Mapping and open data', 'Sentinel-2 and SMAP satellite indicators (vegetation, surface water, soil moisture) updated every 10 days and shared on a public WebSIG.'],
+  ['Early warning', 'Co-designed vigilance indicators and monthly bulletins in French, Senufo, Malinke and Dioula, shared by WebSIG, SMS and community radio.'],
+  ['Youth sentinels and dialogue', '150 young people aged 18 to 29, at least half of them women, trained with WANEP-CI to support Local Peace Committees.'],
+  ['Shared knowledge', 'An open toolbox and a regional workshop in Abidjan with six neighbouring countries.'],
+];
+const regions = [
+  ['Bounkani', 'Bouna'], ['Tchologo', 'Ferkessédougou'], ['Poro', 'Korhogo'], ['Bagoué', 'Boundiali'],
+];
+const chiffres = [
+  ['12', 'pilot communities'], ['150', 'trained youth sentinels'],
+  ['~5,000', 'direct beneficiaries'], ['15+', 'monthly early warning bulletins'],
+];
+const partenaires = ['Youth4Climate · UNDP', 'CURAT · Université Félix Houphouët-Boigny', 'WANEP-CI', 'Local Peace Committees'];
 ---
 <BaseLayout title="Home">
   <Hero
@@ -10,4 +26,94 @@ import Hero from '../components/Hero.astro';
     bouton1="Discover GeoPaix-Sahel" lien1="#about"
     bouton2="Our approach" lien2="#approach"
   />
+
+  <section class="section" id="about">
+    <div class="conteneur grille-2">
+      <div>
+        <p class="surtitre">About</p>
+        <h2>When satellites help prevent conflicts.</h2>
+      </div>
+      <div>
+        <p>GeoPaix-Sahel helps 12 communities in northern Côte d'Ivoire spot early pressure on water and pastures, so that Local Peace Committees can open dialogue before tensions between farmers and herders turn violent.</p>
+        <p>Our guiding principle: not predicting conflicts, but preventing them. The initiative is youth-led, backed by the CURAT at Université Félix Houphouët-Boigny, and was selected as a Youth4Climate 2026 laureate among more than 2,200 applications.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ivoire" id="challenge">
+    <div class="conteneur grille-2">
+      <div>
+        <p class="surtitre">The challenge</p>
+        <h2>Shared land under growing pressure.</h2>
+      </div>
+      <ul class="liste-defi">
+        <li>Longer dry seasons reduce water and fodder for farmers and herders alike.</li>
+        <li>Border regions also feel the effects of crises in the Sahel, including unplanned transhumance.</li>
+        <li>Local Peace Committees mostly act after incidents, and transhumance corridors are missing from public information systems.</li>
+        <li>Young people, especially young women, are rarely included in local decision-making.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="approach">
+    <div class="conteneur">
+      <div class="section-titre">
+        <p class="surtitre">Our approach</p>
+        <h2>Five components, one goal: dialogue before conflict.</h2>
+      </div>
+      <div class="composantes">
+        {composantes.map(([titre, texte], i) => (
+          <div class="composante">
+            <p class="composante__num">0{i + 1}</p>
+            <h3>{titre}</h3>
+            <p>{texte}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ivoire" id="regions">
+    <div class="conteneur">
+      <div class="section-titre">
+        <p class="surtitre">Where we work</p>
+        <h2>Four regions of northern Côte d'Ivoire.</h2>
+      </div>
+      <div class="regions">
+        {regions.map(([nom, ville]) => (
+          <div class="region">
+            <h3>{nom}</h3>
+            <p class="region__ville">{ville} · about 3 communities</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur">
+      <div class="section-titre">
+        <p class="surtitre">Our targets</p>
+        <h2>What we aim to achieve over 24 months.</h2>
+      </div>
+      <div class="chiffres">
+        {chiffres.map(([valeur, libelle]) => (
+          <div>
+            <p class="chiffre__valeur">{valeur}</p>
+            <p class="chiffre__libelle">{libelle}</p>
+          </div>
+        ))}
+      </div>
+      <p class="note-source">Targets set in the project's results framework. Results will be published as they are verified.</p>
+    </div>
+  </section>
+
+  <section class="section section--ivoire" id="partners">
+    <div class="conteneur">
+      <p class="surtitre" style="text-align:center">With the support of</p>
+      <div class="partenaires">
+        {partenaires.map((p) => <span>{p}</span>)}
+      </div>
+    </div>
+  </section>
 </BaseLayout>
