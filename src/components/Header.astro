@@ -1,0 +1,25 @@
+---
+interface Props { lang?: 'en' | 'fr' }
+const { lang = 'en' } = Astro.props;
+const base = lang === 'fr' ? '/fr' : '';
+const menu = lang === 'fr'
+  ? [['À propos', '#about'], ['Le défi', '#challenge'], ['Solution', '#approach'], ['Régions', '#regions'],
+     ['Actualités', '#news'], ['Équipe', '#team'], ['Partenaires', '#partners'], ['Contact', '#contact']]
+  : [['About', '#about'], ['Challenge', '#challenge'], ['Solution', '#approach'], ['Regions', '#regions'],
+     ['News', '#news'], ['Team', '#team'], ['Partners', '#partners'], ['Contact', '#contact']];
+---
+<header class="entete">
+  <div class="entete__barre conteneur">
+    <a class="entete__logo" href={base + '/'} aria-label="GeoPaix-Sahel, accueil"></a>
+    <nav class="entete__nav" aria-label="Menu">
+      {menu.map(([texte, lien]) => <a href={lien}>{texte}</a>)}
+    </nav>
+    <div class="entete__actions">
+      <div class="langues">
+        <a href="/" class={lang === 'en' ? 'actif' : ''}>EN</a>
+        <a href="/fr/" class={lang === 'fr' ? 'actif' : ''}>FR</a>
+      </div>
+      <a class="bouton entete__websig" href={base + '/websig/'}>WebSIG</a>
+    </div>
+  </div>
+</header>

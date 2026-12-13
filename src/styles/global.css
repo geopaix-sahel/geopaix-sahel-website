@@ -50,3 +50,23 @@ img { max-width: 100%; height: auto; display: block; }
 .bouton--contour { background: transparent; color: var(--vert); border: 1.5px solid var(--vert); }
 .bouton--contour:hover { background: var(--vert); color: var(--blanc); }
 .hero__credit { position: absolute; bottom: .75rem; right: 1rem; margin: 0; font-size: .75rem; color: rgba(255, 255, 255, .8); }
+/* En-tête */
+.entete { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .95); backdrop-filter: blur(6px); border-bottom: 1px solid rgba(47, 93, 47, .12); }
+.entete__barre { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; padding-block: .5rem; }
+.entete__logo {
+  display: block; flex-shrink: 0; width: 72px; height: 72px;
+  background-image: image-set('/logos/geopaix-sahel-logo.png' 1x);
+  background-size: contain; background-repeat: no-repeat; background-position: center;
+}
+.entete__nav { display: flex; gap: 1.5rem; margin-left: auto; font-family: var(--font-titre); font-size: .92rem; font-weight: 500; }
+.entete__nav a { color: var(--texte); text-decoration: none; padding: .3rem 0; border-bottom: 2px solid transparent; }
+.entete__nav a:hover { color: var(--vert); border-bottom-color: var(--ocre); }
+.entete__actions { display: flex; align-items: center; gap: 1rem; }
+.langues { display: flex; font-family: var(--font-titre); font-size: .8rem; font-weight: 600; }
+.langues a { padding: .3rem .5rem; color: var(--texte-doux); text-decoration: none; }
+.langues a.actif { color: var(--vert); border-bottom: 2px solid var(--vert); }
+.entete__websig { padding: .55em 1.2em; font-size: .9rem; }
+@media (max-width: 1100px) {
+  .entete__nav { order: 3; width: 100%; margin-left: 0; overflow-x: auto; gap: 1.25rem; padding-bottom: .25rem; }
+  .entete__actions { margin-left: auto; }
+}
