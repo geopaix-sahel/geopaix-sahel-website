@@ -3,6 +3,12 @@ interface Props { lang?: 'en' | 'fr' }
 const { lang = 'en' } = Astro.props;
 const fr = lang === 'fr';
 const annee = new Date().getFullYear();
+import { icons } from '@iconify-json/mdi';
+import { getIconData, iconToSVG, iconToHTML } from '@iconify/utils';
+const icone = (nom: string) => {
+  const r = iconToSVG(getIconData(icons, nom)!, { height: 22 });
+  return iconToHTML(r.body, r.attributes);
+};
 ---
 <footer class="pied" id="contact">
   <div class="conteneur pied__grille">
@@ -23,9 +29,9 @@ const annee = new Date().getFullYear();
     <div>
       <p class="pied__titre">{fr ? 'Suivez-nous' : 'Follow us'}</p>
       <ul class="pied__liens">
-        <li><a href="https://www.instagram.com/geopaix.sahel/" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="https://www.facebook.com/profile.php?id=61597608504546" target="_blank" rel="noopener">Facebook</a></li>
-        <li><a href="https://www.linkedin.com/company/geopaix-sahel/?utm_source=chatgpt.com" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://www.instagram.com/geopaix.sahel/" target="_blank" rel="noopener"><span class="icone" set:html={icone('instagram')} />Instagram</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61597608504546" target="_blank" rel="noopener"><span class="icone" set:html={icone('facebook')} />Facebook</a></li>
+        <li><a href="https://www.linkedin.com/company/geopaix-sahel/?utm_source=chatgpt.com" target="blank" rel="noopener"><span class="icone" set:html={icone('linkedin')} />LinkedIn</a></li>
       </ul>
     </div>
   </div>
