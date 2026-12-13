@@ -40,13 +40,13 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .hero__voile { position: absolute; inset: 0; background: rgba(20, 35, 20, 0.35); }
 .hero__contenu {
-  position: relative; max-width: 760px; padding: clamp(2rem, 4vw, 3rem);
-  background: rgba(247, 243, 233, 0.88); backdrop-filter: blur(4px); border-radius: 12px;
+  position: relative; max-width: 560px; padding: 1.5rem 2rem;
+  background: rgba(247, 243, 233, 0.62); backdrop-filter: blur(6px); border-radius: 10px;
 }
-.hero__surtitre { color: var(--vert); letter-spacing: .14em; }
-.hero__titre { font-size: clamp(2rem, 4.5vw, 3.25rem); }
-.hero__texte { color: var(--brun); font-size: 1.15rem; }
-.hero__boutons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
+.hero__titre { font-size: clamp(1.6rem, 3vw, 2.4rem); margin-bottom: .4em; }
+.hero__texte { color: var(--brun); font-size: 1rem; margin-bottom: 0; }
+.hero__boutons { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; margin-top: 1.25rem; }
+.hero__boutons .bouton { padding: .65em 1.3em; font-size: .95rem; }
 .bouton--contour { background: transparent; color: var(--vert); border: 1.5px solid var(--vert); }
 .bouton--contour:hover { background: var(--vert); color: var(--blanc); }
 .hero__credit { position: absolute; bottom: .75rem; right: 1rem; margin: 0; font-size: .75rem; color: rgba(255, 255, 255, .8); }
