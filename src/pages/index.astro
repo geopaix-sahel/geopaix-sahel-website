@@ -1,16 +1,13 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="Home">
+  <section class="section section--ivoire">
+    <div class="conteneur">
+      <p class="surtitre">Youth4Climate 2026 · Climate, Peace &amp; Security</p>
+      <h1>GeoPaix-Sahel</h1>
+      <p class="traduction">Test de la charte graphique</p>
+      <a class="bouton" href="#">WebSIG</a>
+    </div>
+  </section>
+</BaseLayout>

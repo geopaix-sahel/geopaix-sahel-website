@@ -1,0 +1,33 @@
+:root {
+  --vert: #2F5D2F;
+  --ocre: #B8752A;
+  --brun: #633A20;
+  --or: #F2B134;
+  --ivoire: #F7F3E9;
+  --blanc: #FFFFFF;
+  --violet-y4c: #523374;
+  --texte: #1F2A1F;
+  --texte-doux: #4A5548;
+  --font-titre: 'Montserrat Variable', sans-serif;
+  --font-texte: 'Open Sans Variable', sans-serif;
+  --largeur-max: 1200px;
+  --marge: clamp(1.25rem, 5vw, 5rem);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--font-texte); font-size: 1.0625rem; line-height: 1.65; color: var(--texte); background: var(--blanc); }
+h1, h2, h3 { font-family: var(--font-titre); color: var(--vert); line-height: 1.15; margin: 0 0 .5em; }
+h1 { font-size: clamp(2.25rem, 5vw, 4rem); font-weight: 700; }
+h2 { font-size: clamp(1.75rem, 3.5vw, 2.75rem); font-weight: 600; }
+h3 { font-size: 1.35rem; font-weight: 600; }
+p { margin: 0 0 1em; }
+a { color: var(--vert); }
+img { max-width: 100%; height: auto; display: block; }
+.conteneur { max-width: var(--largeur-max); margin-inline: auto; padding-inline: var(--marge); }
+.section { padding-block: clamp(4rem, 10vw, 7rem); }
+.section--ivoire { background: var(--ivoire); }
+.surtitre { font-family: var(--font-titre); font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ocre); }
+.traduction { color: var(--texte-doux); font-size: .9em; }
+.bouton { display: inline-block; font-family: var(--font-titre); font-weight: 600; padding: .85em 1.6em; border-radius: 4px; background: var(--vert); color: var(--blanc); text-decoration: none; }
+.bouton:hover { background: var(--brun); }
+:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
