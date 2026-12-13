@@ -1,13 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
 ---
 <BaseLayout title="Home">
-  <section class="section section--ivoire">
-    <div class="conteneur">
-      <p class="surtitre">Youth4Climate 2026 · Climate, Peace &amp; Security</p>
-      <h1>GeoPaix-Sahel</h1>
-      <p class="traduction">Test de la charte graphique</p>
-      <a class="bouton" href="#">WebSIG</a>
-    </div>
-  </section>
+  <Hero
+    surtitre="Climate · Peace · Resilience"
+    titre="Science, innovation and dialogue for peace."
+    texte="Building resilient communities and peaceful territories together."
+    bouton1="Discover GeoPaix-Sahel" lien1="#about"
+    bouton2="Our approach" lien2="#approach"
+  />
 </BaseLayout>

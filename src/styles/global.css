@@ -31,3 +31,22 @@ img { max-width: 100%; height: auto; display: block; }
 .bouton { display: inline-block; font-family: var(--font-titre); font-weight: 600; padding: .85em 1.6em; border-radius: 4px; background: var(--vert); color: var(--blanc); text-decoration: none; }
 .bouton:hover { background: var(--brun); }
 :focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+/* Bandeau d'accueil */
+.hero {
+  position: relative; min-height: 88vh; display: grid; place-items: center;
+  text-align: center; padding: 6rem var(--marge);
+  background-image: image-set('/images/hero-accueil.png' 1x);
+  background-size: cover; background-position: center;
+}
+.hero__voile { position: absolute; inset: 0; background: rgba(20, 35, 20, 0.35); }
+.hero__contenu {
+  position: relative; max-width: 760px; padding: clamp(2rem, 4vw, 3rem);
+  background: rgba(247, 243, 233, 0.88); backdrop-filter: blur(4px); border-radius: 12px;
+}
+.hero__surtitre { color: var(--vert); letter-spacing: .14em; }
+.hero__titre { font-size: clamp(2rem, 4.5vw, 3.25rem); }
+.hero__texte { color: var(--brun); font-size: 1.15rem; }
+.hero__boutons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
+.bouton--contour { background: transparent; color: var(--vert); border: 1.5px solid var(--vert); }
+.bouton--contour:hover { background: var(--vert); color: var(--blanc); }
+.hero__credit { position: absolute; bottom: .75rem; right: 1rem; margin: 0; font-size: .75rem; color: rgba(255, 255, 255, .8); }

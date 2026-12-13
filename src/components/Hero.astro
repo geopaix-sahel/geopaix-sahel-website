@@ -1,0 +1,20 @@
+---
+interface Props {
+  surtitre: string; titre: string; texte: string;
+  bouton1: string; lien1: string; bouton2: string; lien2: string;
+}
+const { surtitre, titre, texte, bouton1, lien1, bouton2, lien2 } = Astro.props;
+---
+<section class="hero">
+  <div class="hero__voile"></div>
+  <div class="hero__contenu">
+    <p class="surtitre hero__surtitre">{surtitre}</p>
+    <h1 class="hero__titre">{titre}</h1>
+    <p class="hero__texte">{texte}</p>
+    <div class="hero__boutons">
+      <a class="bouton" href={lien1}>{bouton1}</a>
+      <a class="bouton bouton--contour" href={lien2}>{bouton2}</a>
+    </div>
+  </div>
+  <p class="hero__credit">Illustration</p>
+</section>
