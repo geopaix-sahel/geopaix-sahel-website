@@ -1,0 +1,36 @@
+---
+interface Props { lang?: 'en' | 'fr' }
+const { lang = 'en' } = Astro.props;
+const fr = lang === 'fr';
+const annee = new Date().getFullYear();
+---
+<footer class="pied" id="contact">
+  <div class="conteneur pied__grille">
+    <div>
+      <p class="pied__nom">GeoPaix-Sahel</p>
+      <p>{fr
+        ? "Sentinelle numérique communautaire pour la paix climatique et la résilience dans le Nord de la Côte d'Ivoire."
+        : "Community digital sentinel for climate peace and resilience in northern Côte d'Ivoire."}</p>
+      <p class="pied__y4c">{fr
+        ? 'Initiative lauréate Youth4Climate 2026 · Climate, Peace & Security'
+        : 'Youth4Climate 2026 laureate initiative · Climate, Peace & Security'}</p>
+    </div>
+    <div>
+      <p class="pied__titre">Contact</p>
+      <p><a href="mailto:geopaixsahel@gmail.com">geopaixsahel@gmail.com</a></p>
+      <p>{fr ? "Nord de la Côte d'Ivoire" : "Northern Côte d'Ivoire"}</p>
+    </div>
+    <div>
+      <p class="pied__titre">{fr ? 'Suivez-nous' : 'Follow us'}</p>
+      <ul class="pied__liens">
+        <li><a href="https://www.instagram.com/geopaix.sahel/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61597608504546" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.linkedin.com/company/geopaix-sahel/?utm_source=chatgpt.com" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="conteneur pied__bas">
+    <p>© {annee} GeoPaix-Sahel</p>
+    <p><a href={fr ? '/fr/mentions-legales/' : '/legal/'}>{fr ? 'Mentions légales' : 'Legal notice'}</a></p>
+  </div>
+</footer>
