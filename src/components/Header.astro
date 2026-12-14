@@ -7,6 +7,13 @@ const menu = lang === 'fr'
      ['Actualités', '#news'], ['Équipe', '#team'], ['Partenaires', '#partners'], ['Contact', '#contact']]
   : [['About', '#about'], ['Challenge', '#challenge'], ['Solution', '#approach'], ['Regions', '#regions'],
      ['News', '#news'], ['Team', '#team'], ['Partners', '#partners'], ['Contact', '#contact']];
+const chemin = Astro.url.pathname.replace(/\/$/, '') || '/';
+const equivalents: Record<string, string> = {
+  '/legal': '/fr/mentions-legales/',
+  '/fr/mentions-legales': '/legal/',
+};
+const lienEN = lang === 'en' ? Astro.url.pathname : (equivalents[chemin] ?? (chemin.replace(/^\/fr/, '') || '/'));
+const lienFR = lang === 'fr' ? Astro.url.pathname : (equivalents[chemin] ?? (chemin === '/' ? '/fr/' : '/fr' + chemin + '/'));
 ---
 <header class="entete">
   <div class="entete__barre conteneur">
@@ -16,8 +23,8 @@ const menu = lang === 'fr'
     </nav>
     <div class="entete__actions">
       <div class="langues">
-        <a href="/" class={lang === 'en' ? 'actif' : ''}>EN</a>
-        <a href="/fr/" class={lang === 'fr' ? 'actif' : ''}>FR</a>
+        <a href={lienEN} class={lang === 'en' ? 'actif' : ''}>EN</a>
+        <a href={lienFR} class={lang === 'fr' ? 'actif' : ''}>FR</a>
       </div>
       <a class="bouton entete__websig" href={base + '/websig/'}>WebSIG</a>
       <button class="entete__burger" type="button" aria-label={lang === 'fr' ? 'Ouvrir le menu' : 'Open menu'} aria-expanded="false" aria-controls="menu-principal">
