@@ -1,0 +1,31 @@
+---
+// PAGE « CONTACT » (français). Version anglaise : src/pages/contact.astro
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EnTetePage from '../../components/EnTetePage.astro';
+---
+<BaseLayout title="Contact" lang="fr" description="Contacter GeoPaix-Sahel.">
+  <EnTetePage surtitre="Contact" titre="Parlons-en." intro="Pour un partenariat, une demande des médias ou toute question sur le projet, écrivez-nous." />
+
+  <section class="section">
+    <div class="conteneur cartes">
+      <article class="carte">
+        <p class="carte__date">E-mail</p>
+        <h3><a href="mailto:geopaixsahel@gmail.com">geopaixsahel@gmail.com</a></h3>
+        <p>Nous répondons dès que possible, en français ou en anglais.</p>
+      </article>
+      <article class="carte">
+        <p class="carte__date">Réseaux sociaux</p>
+        <ul class="liste-simple">
+          <li><a href="https://www.instagram.com/geopaix.sahel/" target="_blank" rel="noopener">Instagram @geopaix.sahel</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61597608504546" target="_blank" rel="noopener">Facebook GeoPaix-Sahel</a></li>
+          <li><a href="https://www.linkedin.com/company/geopaix-sahel/" target="_blank" rel="noopener">LinkedIn GeoPaix-Sahel</a></li>
+        </ul>
+      </article>
+      <article class="carte">
+        <p class="carte__date">Où nous agissons</p>
+        <h3>Nord de la Côte d'Ivoire</h3>
+        <p>Bounkani, Tchologo, Poro et Bagoué.</p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

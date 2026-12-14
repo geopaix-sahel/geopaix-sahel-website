@@ -1,0 +1,74 @@
+---
+// PAGE « NOTRE APPROCHE » (anglais). Version française : src/pages/fr/approach.astro
+// Les 5 composantes et les objectifs se modifient dans src/data/projet.ts
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EnTetePage from '../components/EnTetePage.astro';
+import { composantes, objectifs } from '../data/projet';
+---
+<BaseLayout title="Our approach" description="Five components to move from information to building lasting peace">
+  <EnTetePage
+    surtitre="Our approach"
+    titre="Five components, one goal: building lasting peace."
+    intro="GeoPaix-Sahel turns satellite data and community knowledge into regular information in local languages, used by Local Peace Committees and youth sentinels to open dialogue early."
+  />
+
+  <section class="section">
+    <div class="conteneur">
+      <div class="composantes">
+        {composantes.en.map((c, i) => (
+          <div class="composante">
+            <p class="composante__num">0{i + 1}</p>
+            <h3>{c.titre}</h3>
+            <p>{c.texte}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ivoire">
+    <div class="conteneur page-texte">
+      <p class="surtitre">How change happens</p>
+      <h2>From shared information to dialogue.</h2>
+      <p>If young people in 12 communities are trained as sentinels and equipped with a shared information system, combining satellites and participatory maps, and if this information becomes regular bulletins in local languages used by Local Peace Committees, then farmers, herders and authorities will spot pressure on resources early and settle disputes before violence.</p>
+      <p>This works because tensions mostly come from climate related scarcity, from the lack of shared information and from the exclusion of young people from prevention mechanisms, which today are reactive.</p>
+    </div>
+  </section>
+
+  <section class="section" id="targets">
+    <div class="conteneur">
+      <div class="section-titre">
+        <p class="surtitre">Our targets</p>
+        <h2>What we aim to achieve over 24 months.</h2>
+      </div>
+      <div class="chiffres">
+        {objectifs.en.map((o) => (
+          <div>
+            <p class="chiffre__valeur">{o.valeur}</p>
+            <p class="chiffre__libelle">{o.libelle}</p>
+          </div>
+        ))}
+      </div>
+      <ul class="liste-objectifs">
+        <li>At least half of the youth sentinels are women, and at least 120 are still active at the end of the project.</li>
+        <li>About 240 members of Local Peace Committees supported.</li>
+        <li>At least 24 preventive dialogues and 12 documented community agreements.</li>
+        <li>About 25,000 indirect beneficiaries.</li>
+        <li>One open toolbox shared with six countries of the region.</li>
+      </ul>
+      <p class="note-source">Targets set in the project's results framework. Results will be published as they are verified.</p>
+    </div>
+  </section>
+
+  <section class="section section--ivoire">
+    <div class="conteneur page-texte">
+      <p class="surtitre">Our commitments</p>
+      <h2>Do no harm.</h2>
+      <p>Free, prior and informed consent before any mapping, photo or interview. Strict neutrality between farmers and herders. No exact location of sensitive pastoral sites is published, and no data is shared with security forces.</p>
+      <p class="boutons-page">
+        <a class="bouton" href="/websig/">Open the WebSIG</a>
+        <a class="bouton bouton--contour" href="/regions/">Our regions</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

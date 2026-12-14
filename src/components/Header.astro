@@ -1,30 +1,41 @@
 ---
+// En-tête de toutes les pages : logo, menu, bouton de langue, WebSIG.
+// Les pages anglaises sont à la racine (/about/), les pages françaises
+// ont la même adresse précédée de /fr (/fr/about/).
 interface Props { lang?: 'en' | 'fr' }
 const { lang = 'en' } = Astro.props;
 const base = lang === 'fr' ? '/fr' : '';
 const menu = lang === 'fr'
-  ? [['À propos', '#about'], ['Le défi', '#challenge'], ['Solution', '#approach'], ['Régions', '#regions'],
-     ['Actualités', '#news'], ['Équipe', '#team'], ['Partenaires', '#partners'], ['Contact', '#contact']]
-  : [['About', '#about'], ['Challenge', '#challenge'], ['Solution', '#approach'], ['Regions', '#regions'],
-     ['News', '#news'], ['Team', '#team'], ['Partners', '#partners'], ['Contact', '#contact']];
+  ? [['Accueil', '/'], ['À propos', '/about/'], ['Le défi', '/challenge/'], ['Approche', '/approach/'], ['Régions', '/regions/'],
+     ['Actualités', '/news/'], ['Équipe', '/team/'], ['Partenaires', '/partners/'], ['Contact', '/contact/']]
+  : [['Home', '/'], ['About', '/about/'], ['Challenge', '/challenge/'], ['Approach', '/approach/'], ['Regions', '/regions/'],
+     ['News', '/news/'], ['Team', '/team/'], ['Partners', '/partners/'], ['Contact', '/contact/']];
+
+// Bouton de langue : ouvre la même page dans l'autre langue.
 const chemin = Astro.url.pathname.replace(/\/$/, '') || '/';
+const sansFr = chemin.replace(/^\/fr(?=\/|$)/, '') || '/';
+// Seules exceptions : les pages qui n'ont pas la même adresse dans les deux langues.
 const equivalents: Record<string, string> = {
   '/legal': '/fr/mentions-legales/',
   '/fr/mentions-legales': '/legal/',
 };
-const lienEN = lang === 'en' ? Astro.url.pathname : (equivalents[chemin] ?? (chemin.replace(/^\/fr/, '') || '/'));
-const lienFR = lang === 'fr' ? Astro.url.pathname : (equivalents[chemin] ?? (chemin === '/' ? '/fr/' : '/fr' + chemin + '/'));
+const page404 = chemin === '/404';
+const lienEN = page404 ? '/' : equivalents[chemin] && lang === 'fr' ? equivalents[chemin] : (sansFr === '/' ? '/' : sansFr + '/');
+const lienFR = page404 ? '/fr/' : equivalents[chemin] && lang === 'en' ? equivalents[chemin] : (sansFr === '/' ? '/fr/' : '/fr' + sansFr + '/');
+const actif = (lien: string) => (lien === '/' ? sansFr === '/' : sansFr + '/' === lien);
 ---
 <header class="entete">
   <div class="entete__barre conteneur">
-    <a class="entete__logo" href={base + '/'} aria-label="GeoPaix-Sahel, accueil"></a>
+    <a class="entete__logo" href={base + '/'} aria-label={lang === 'fr' ? 'GeoPaix-Sahel, accueil' : 'GeoPaix-Sahel, home'}></a>
     <nav class="entete__nav" id="menu-principal" aria-label="Menu">
-      {menu.map(([texte, lien]) => <a href={lien}>{texte}</a>)}
+      {menu.map(([texte, lien]) => (
+        <a href={base + lien} class={lien === '/' ? 'entete__accueil' : ''} aria-current={actif(lien) ? 'page' : undefined}>{texte}</a>
+      ))}
     </nav>
     <div class="entete__actions">
       <div class="langues">
-        <a href={lienEN} class={lang === 'en' ? 'actif' : ''}>EN</a>
-        <a href={lienFR} class={lang === 'fr' ? 'actif' : ''}>FR</a>
+        <a href={lienEN} hreflang="en" class={lang === 'en' ? 'actif' : ''}>EN</a>
+        <a href={lienFR} hreflang="fr" class={lang === 'fr' ? 'actif' : ''}>FR</a>
       </div>
       <a class="bouton entete__websig" href={base + '/websig/'}>WebSIG</a>
       <button class="entete__burger" type="button" aria-label={lang === 'fr' ? 'Ouvrir le menu' : 'Open menu'} aria-expanded="false" aria-controls="menu-principal">

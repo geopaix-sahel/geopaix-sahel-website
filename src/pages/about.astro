@@ -1,0 +1,44 @@
+---
+// PAGE « À PROPOS » (anglais). Version française : src/pages/fr/about.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EnTetePage from '../components/EnTetePage.astro';
+---
+<BaseLayout title="About" description="Who we are: a youth-led initiative for climate peace in northern Côte d'Ivoire.">
+  <EnTetePage
+    surtitre="About"
+    titre="When satellites help prevent conflicts."
+    intro="GeoPaix-Sahel is a youth-led community digital sentinel for the prevention of agro-pastoral tensions in northern Côte d'Ivoire."
+  />
+
+  <section class="section">
+    <div class="conteneur page-texte">
+      <h2>Who we are</h2>
+      <p>GeoPaix-Sahel helps 12 communities in northern Côte d'Ivoire spot early pressure on water and pastures, so that Local Peace Committees can open dialogue before tensions between farmers and herders turn violent.</p>
+      <p>The initiative is youth-led and backed by the CURAT at Université Félix Houphouët-Boigny. It was selected as a Youth4Climate 2026 laureate in the Climate, Peace &amp; Security category, among more than 2,200 applications.</p>
+
+      <h2>Our guiding principle</h2>
+      <p class="citation">Not to predict conflicts, but to prevent them.</p>
+      <p>Maps can become instruments of peace, and young people are part of the solution.</p>
+
+      <h2>Where the idea comes from</h2>
+      <blockquote class="recit">
+        <p>One day, in the centre-north of Côte d'Ivoire, I was visiting the field of a friend's father when a herd of cattle destroyed his cassava and ate the cashew nuts. A fight followed, with people injured on both sides. I also have a friend whose father is a herder, so I heard both stories: farmers losing their harvest, herders who cannot find water and pasture for their animals. These conflicts keep happening. So I asked myself what I could offer to help prevent them and make young people actors of peace. GeoPaix-Sahel brings what is missing: maps and space technology. A map shows the situation at a glance and makes decisions easier, for communities and local leaders. In two years, I hope it will reduce these conflicts and create more dialogue.</p>
+        <footer>KOFFI Djaha Levix Nadir, founder and project coordinator</footer>
+      </blockquote>
+
+      <h2>What makes our approach different</h2>
+      <p>GeoPaix-Sahel brings together three areas that usually work apart: climate monitoring, conflict monitoring and participatory mapping. It aims at prevention rather than prediction, and it is designed for local users, with local languages, radio and SMS.</p>
+      <p>It recognises pastoral knowledge with free, prior and informed consent, it is led by young people, it is low cost and open source, and it builds on the existing Local Peace Committees rather than creating new ones.</p>
+
+      <h2>Timeline</h2>
+      <p>The project is planned over 24 months, from 2027 to 2029. The dates will be confirmed with Youth4Climate.</p>
+
+      <p class="mention-y4c">This project is supported by Youth4Climate, an initiative of the United Nations Development Programme (UNDP) and the Italian Ministry of Environment and Energy Security.</p>
+
+      <p class="boutons-page">
+        <a class="bouton" href="/approach/">Our approach</a>
+        <a class="bouton bouton--contour" href="/team/">Meet the team</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,41 @@
+---
+// PAGE « RÉGIONS » (français). Version anglaise : src/pages/regions.astro
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EnTetePage from '../../components/EnTetePage.astro';
+import { regions } from '../../data/projet';
+---
+<BaseLayout title="Régions" lang="fr" description="Les quatre régions du Nord de la Côte d'Ivoire où agit GeoPaix-Sahel.">
+  <EnTetePage
+    surtitre="Où nous agissons"
+    titre="Quatre régions du Nord de la Côte d'Ivoire."
+    intro="GeoPaix-Sahel agit dans le Bounkani, le Tchologo, le Poro et la Bagoué, avec environ trois communautés pilotes par région."
+  />
+
+  <section class="section">
+    <div class="conteneur">
+      <div class="regions">
+        {regions.map((r) => (
+          <div class="region region--bord">
+            <h3>{r.nom}</h3>
+            <p class="region__ville">Chef-lieu : {r.ville}</p>
+            <p class="region__ville">Environ 3 communautés pilotes</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ivoire">
+    <div class="conteneur page-texte">
+      <h2>Comment les communautés sont choisies</h2>
+      <p>Les 12 communautés pilotes seront sélectionnées au démarrage du projet avec les préfectures, les sous-préfectures, l'Observatoire de la Solidarité et de la Cohésion Sociale (OSCS) et les Comités Locaux de Paix. La sécurité fait partie des critères de sélection, et aucune zone à haut risque ne sera retenue.</p>
+      <h2>Des régions frontalières</h2>
+      <p>Le Bounkani et le Tchologo sont des régions frontalières qui ressentent les effets des crises au Sahel. Le projet porte une attention particulière à la sécurité des habitants, des jeunes sentinelles et des équipes.</p>
+      <h2>Protéger les lieux sensibles</h2>
+      <p>Pour ne pas nuire, la localisation exacte des sites pastoraux sensibles n'est jamais publiée. Le WebSIG public montre les informations à une échelle qui aide au dialogue sans exposer personne.</p>
+      <p class="boutons-page">
+        <a class="bouton" href="/fr/websig/">Voir les régions sur le WebSIG</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

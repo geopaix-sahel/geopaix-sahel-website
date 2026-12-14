@@ -1,0 +1,41 @@
+---
+// PAGE « RÉGIONS » (anglais). Version française : src/pages/fr/regions.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EnTetePage from '../components/EnTetePage.astro';
+import { regions } from '../data/projet';
+---
+<BaseLayout title="Regions" description="The four regions of northern Côte d'Ivoire where GeoPaix-Sahel works.">
+  <EnTetePage
+    surtitre="Where we work"
+    titre="Four regions of northern Côte d'Ivoire."
+    intro="GeoPaix-Sahel works in Bounkani, Tchologo, Poro and Bagoué, with about three pilot communities in each region."
+  />
+
+  <section class="section">
+    <div class="conteneur">
+      <div class="regions">
+        {regions.map((r) => (
+          <div class="region region--bord">
+            <h3>{r.nom}</h3>
+            <p class="region__ville">Main town: {r.ville}</p>
+            <p class="region__ville">About 3 pilot communities</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ivoire">
+    <div class="conteneur page-texte">
+      <h2>How communities are chosen</h2>
+      <p>The 12 pilot communities will be selected at the start of the project with the prefectures, sub-prefectures, the Observatory of Solidarity and Social Cohesion (OSCS) and the Local Peace Committees. Safety is one of the selection criteria, and no high risk area will be chosen.</p>
+      <h2>Border regions</h2>
+      <p>Bounkani and Tchologo are border regions that feel the effects of crises in the Sahel. The project pays particular attention to the safety of residents, youth sentinels and teams.</p>
+      <h2>Protecting sensitive places</h2>
+      <p>To avoid any harm, the exact location of sensitive pastoral sites is never published. The public WebSIG shows information at a scale that supports dialogue without exposing anyone.</p>
+      <p class="boutons-page">
+        <a class="bouton" href="/websig/">See the regions on the WebSIG</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

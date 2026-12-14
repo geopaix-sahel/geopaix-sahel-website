@@ -1,0 +1,31 @@
+---
+// PAGE « CONTACT » (anglais). Version française : src/pages/fr/contact.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EnTetePage from '../components/EnTetePage.astro';
+---
+<BaseLayout title="Contact" description="Contact GeoPaix-Sahel.">
+  <EnTetePage surtitre="Contact" titre="Let's talk." intro="For partnerships, media requests or any question about the project, write to us." />
+
+  <section class="section">
+    <div class="conteneur cartes">
+      <article class="carte">
+        <p class="carte__date">Email</p>
+        <h3><a href="mailto:geopaixsahel@gmail.com">geopaixsahel@gmail.com</a></h3>
+        <p>We reply as soon as possible, in English or French.</p>
+      </article>
+      <article class="carte">
+        <p class="carte__date">Social media</p>
+        <ul class="liste-simple">
+          <li><a href="https://www.instagram.com/geopaix.sahel/" target="_blank" rel="noopener">Instagram @geopaix.sahel</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61597608504546" target="_blank" rel="noopener">Facebook GeoPaix-Sahel</a></li>
+          <li><a href="https://www.linkedin.com/company/geopaix-sahel/" target="_blank" rel="noopener">LinkedIn GeoPaix-Sahel</a></li>
+        </ul>
+      </article>
+      <article class="carte">
+        <p class="carte__date">Where we work</p>
+        <h3>Northern Côte d'Ivoire</h3>
+        <p>Bounkani, Tchologo, Poro and Bagoué.</p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

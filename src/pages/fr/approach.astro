@@ -1,0 +1,74 @@
+---
+// PAGE « NOTRE APPROCHE » (français). Version anglaise : src/pages/approach.astro
+// Les 5 composantes et les objectifs se modifient dans src/data/projet.ts
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EnTetePage from '../../components/EnTetePage.astro';
+import { composantes, objectifs } from '../../data/projet';
+---
+<BaseLayout title="Notre approche" lang="fr" description="Cinq composantes pour passer de l'information au dialogue avant le conflit.">
+  <EnTetePage
+    surtitre="Notre approche"
+    titre="Cinq composantes, un seul but : construire une paix durable."
+    intro="GeoPaix-Sahel transforme les données satellitaires et les savoirs des communautés en informations régulières en langues locales, utilisées par les Comités Locaux de Paix et les jeunes sentinelles pour ouvrir le dialogue tôt."
+  />
+
+  <section class="section">
+    <div class="conteneur">
+      <div class="composantes">
+        {composantes.fr.map((c, i) => (
+          <div class="composante">
+            <p class="composante__num">0{i + 1}</p>
+            <h3>{c.titre}</h3>
+            <p>{c.texte}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ivoire">
+    <div class="conteneur page-texte">
+      <p class="surtitre">Comment le changement se produit</p>
+      <h2>De l'information partagée au dialogue.</h2>
+      <p>Si des jeunes de 12 communautés sont formés comme sentinelles et équipés d'un système d'information partagé, qui réunit satellites et cartes participatives, et si cette information devient des bulletins réguliers en langues locales utilisés par les Comités Locaux de Paix, alors agriculteurs, éleveurs et autorités repéreront tôt la pression sur les ressources et régleront leurs différends avant la violence.</p>
+      <p>Cela fonctionne parce que les tensions viennent surtout de la raréfaction liée au climat, du manque d'information partagée et de l'exclusion des jeunes des mécanismes de prévention, aujourd'hui réactifs.</p>
+    </div>
+  </section>
+
+  <section class="section" id="targets">
+    <div class="conteneur">
+      <div class="section-titre">
+        <p class="surtitre">Nos objectifs</p>
+        <h2>Ce que nous visons en 24 mois.</h2>
+      </div>
+      <div class="chiffres">
+        {objectifs.fr.map((o) => (
+          <div>
+            <p class="chiffre__valeur">{o.valeur}</p>
+            <p class="chiffre__libelle">{o.libelle}</p>
+          </div>
+        ))}
+      </div>
+      <ul class="liste-objectifs">
+        <li>Au moins la moitié des jeunes sentinelles sont des femmes, et au moins 120 sont encore actives à la fin du projet.</li>
+        <li>Environ 240 membres de Comités Locaux de Paix appuyés.</li>
+        <li>Au moins 24 dialogues préventifs et 12 accords communautaires documentés.</li>
+        <li>Environ 25 000 bénéficiaires indirects.</li>
+        <li>Une boîte à outils ouverte, partagée avec six pays de la région.</li>
+      </ul>
+      <p class="note-source">Objectifs fixés dans le cadre de résultats du projet. Les résultats seront publiés au fur et à mesure de leur vérification.</p>
+    </div>
+  </section>
+
+  <section class="section section--ivoire">
+    <div class="conteneur page-texte">
+      <p class="surtitre">Nos engagements</p>
+      <h2>Ne pas nuire.</h2>
+      <p>Consentement libre, préalable et éclairé avant toute cartographie, photo ou interview. Neutralité stricte entre agriculteurs et éleveurs. Aucune localisation exacte de site pastoral sensible n'est publiée, et aucune donnée n'est transmise aux forces de sécurité.</p>
+      <p class="boutons-page">
+        <a class="bouton" href="/fr/websig/">Ouvrir le WebSIG</a>
+        <a class="bouton bouton--contour" href="/fr/regions/">Nos régions</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

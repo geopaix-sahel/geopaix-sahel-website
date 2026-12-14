@@ -1,0 +1,32 @@
+---
+// PAGE « PARTENAIRES » (français). La liste se modifie dans src/data/projet.ts
+// Pas de logos de partenaires sans leur accord écrit.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EnTetePage from '../../components/EnTetePage.astro';
+import { partenaires } from '../../data/projet';
+---
+<BaseLayout title="Partenaires" lang="fr" description="Les organisations qui soutiennent GeoPaix-Sahel.">
+  <EnTetePage surtitre="Partenaires" titre="Agir ensemble pour la paix." intro="GeoPaix-Sahel s'appuie sur des organisations et des instances locales existantes plutôt que d'en créer de nouvelles." />
+
+  <section class="section">
+    <div class="conteneur">
+      <div class="cartes">
+        {partenaires.fr.map((p) => (
+          <article class="carte carte--partenaire">
+            <h3>{p.nom}</h3>
+            <p>{p.role}</p>
+          </article>
+        ))}
+      </div>
+      <p class="mention-y4c centre">Ce projet est soutenu par Youth4Climate, une initiative du Programme des Nations Unies pour le développement (PNUD) et du ministère italien de l'Environnement et de la Sécurité énergétique.</p>
+    </div>
+  </section>
+
+  <section class="section section--ivoire">
+    <div class="conteneur page-texte">
+      <h2>Devenir partenaire</h2>
+      <p>Nous accueillons les organisations qui partagent notre objectif : autorités locales, centres de recherche, société civile, médias, partenaires techniques et financiers. Notre approche est ouverte et pensée pour être reproduite dans d'autres régions.</p>
+      <p class="boutons-page"><a class="bouton" href="/fr/contact/">Nous contacter</a></p>
+    </div>
+  </section>
+</BaseLayout>

@@ -58,7 +58,7 @@ img { max-width: 100%; height: auto; display: block; }
   background-image: image-set('/logos/geopaix-sahel-logo.png' 1x);
   background-size: contain; background-repeat: no-repeat; background-position: center;
 }
-.entete__nav { display: flex; gap: 1.5rem; margin-left: auto; font-family: var(--font-titre); font-size: .92rem; font-weight: 500; }
+.entete__nav { display: flex; gap: 1.25rem; margin-left: auto; font-family: var(--font-titre); font-size: .92rem; font-weight: 500; }
 .entete__nav a { color: var(--texte); text-decoration: none; padding: .3rem 0; border-bottom: 2px solid transparent; }
 .entete__nav a:hover { color: var(--vert); border-bottom-color: var(--ocre); }
 .entete__actions { display: flex; align-items: center; gap: 1rem; }
@@ -66,10 +66,6 @@ img { max-width: 100%; height: auto; display: block; }
 .langues a { padding: .3rem .5rem; color: var(--texte-doux); text-decoration: none; }
 .langues a.actif { color: var(--vert); border-bottom: 2px solid var(--vert); }
 .entete__websig { padding: .55em 1.2em; font-size: .9rem; }
-@media (max-width: 1100px) {
-  .entete__nav { order: 3; width: 100%; margin-left: 0; overflow-x: auto; gap: 1.25rem; padding-bottom: .25rem; }
-  .entete__actions { margin-left: auto; }
-}
 /* Pied de page */
 .pied { background: var(--brun); color: var(--ivoire); padding-top: 4rem; font-size: .95rem; }
 .pied a { color: var(--ivoire); }
@@ -111,15 +107,15 @@ img { max-width: 100%; height: auto; display: block; }
   .composante, .composante + .composante { padding: 1.5rem 0; border-left: none; border-bottom: 1px solid rgba(47, 93, 47, .2); }
   .regions, .chiffres { grid-template-columns: repeat(2, 1fr); }
 }
-/* Version téléphone */
+/* Version téléphone et tablette : menu burger */
 .entete__burger { display: none; }
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   body .entete { position: sticky; top: 0; z-index: 50; background: var(--blanc); }
   body .entete__barre { position: relative; display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: nowrap; }
   body .entete__actions { display: flex; align-items: center; gap: .5rem; margin-left: auto; }
   body .entete__websig { padding: .5em .9em; font-size: .9rem; }
   body .entete__burger { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; padding: 10px; background: none; border: 1px solid rgba(47, 93, 47, .3); border-radius: 6px; cursor: pointer; }
-  body .entete__burger span { display: block; height: 2px; background: var(--vert); border-radius: 2px; }
+  body .entete__burger span { display: block; width: 100%; height: 2px; background: var(--vert); border-radius: 2px; }
   body .entete__nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: var(--blanc); padding: .5rem var(--marge) 1rem; border-bottom: 2px solid var(--vert); overflow: visible; }
   body .entete__nav.ouvert { display: flex; }
   body .entete__nav a { padding: .85rem 0; font-size: 1.05rem; white-space: nowrap; border-bottom: 1px solid rgba(47, 93, 47, .12); }
@@ -140,3 +136,69 @@ img { max-width: 100%; height: auto; display: block; }
 .erreur404 { text-align: center; min-height: 60vh; display: grid; place-items: center; }
 .erreur404__code { font-family: var(--font-titre); font-size: clamp(4rem, 12vw, 7rem); font-weight: 700; color: var(--ocre); line-height: 1; margin: 0; }
 .erreur404__boutons { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+/* ===== Site multipage ===== */
+/* Lien du menu de la page affichée */
+.entete__nav a[aria-current='page'] { color: var(--vert); border-bottom-color: var(--ocre); }
+/* « Accueil » : visible seulement dans le menu burger (sur ordinateur, le logo ramène à l'accueil) */
+.entete__nav .entete__accueil { display: none; }
+@media (max-width: 1100px) { body .entete__nav .entete__accueil { display: block; } }
+
+/* Bouton « En savoir plus » sous les blocs de l'accueil */
+.en-savoir-plus { margin: 2rem 0 0; }
+.centre { text-align: center; }
+.centre .partenaires { margin-top: 1rem; }
+.bloc .section-titre { margin-bottom: 2rem; }
+
+/* Titres des 5 composantes sur l'accueil */
+.titres-composantes { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+.titres-composantes li { font-family: var(--font-titre); font-weight: 600; color: var(--vert); font-size: 1.05rem; line-height: 1.3; padding-top: 1rem; border-top: 3px solid var(--ocre); }
+.titres-composantes span { display: block; color: var(--ocre); font-size: 1.6rem; font-weight: 700; margin-bottom: .35rem; }
+
+/* Bandeau de titre des pages intérieures */
+.tete-page { background: var(--ivoire); padding-block: clamp(3rem, 8vw, 5.5rem) clamp(2.5rem, 6vw, 4rem); border-bottom: 1px solid rgba(47, 93, 47, .12); }
+.tete-page h1 { font-size: clamp(2rem, 4.5vw, 3.25rem); max-width: 860px; }
+.tete-page__intro { max-width: 720px; font-size: 1.15rem; color: var(--texte-doux); margin: 0; }
+
+/* Textes des pages */
+.page-texte h2 { color: var(--vert); }
+.section--ivoire .page-texte h2:first-of-type, .page-texte > .surtitre + h2 { margin-top: 0; }
+.citation { font-family: var(--font-titre); font-size: clamp(1.3rem, 2.5vw, 1.7rem); font-weight: 600; color: var(--ocre); line-height: 1.3; }
+.recit { margin: 1rem 0 0; padding: 1.5rem 0 1.5rem 1.5rem; border-left: 3px solid var(--ocre); }
+.recit p { font-style: italic; }
+.recit footer { font-family: var(--font-titre); font-size: .9rem; font-weight: 600; color: var(--vert); }
+.note-texte { margin-top: 2.5rem; padding: 1.25rem 1.5rem; background: var(--ivoire); border-radius: 6px; }
+.mention-y4c { margin-top: 2.5rem; font-size: .9rem; color: var(--texte-doux); border-top: 1px solid rgba(47, 93, 47, .15); padding-top: 1.25rem; }
+.boutons-page { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.5rem; }
+.liste-objectifs { max-width: 760px; margin: 3rem auto 0; padding-left: 1.25rem; display: grid; gap: .6rem; }
+.note-source.gauche { text-align: left; }
+
+/* Cartes (actualités, partenaires, contact) */
+.cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+.carte { background: var(--blanc); border-radius: 8px; padding: 1.75rem 1.5rem; border-top: 4px solid var(--vert); }
+.section:not(.section--ivoire) .carte { background: var(--ivoire); }
+.carte h3 { font-size: 1.15rem; overflow-wrap: anywhere; }
+.carte p:last-child { margin-bottom: 0; }
+.carte__date { font-family: var(--font-titre); font-size: .8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ocre); margin-bottom: .5rem; }
+.liste-simple { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.region--bord { background: var(--ivoire); }
+
+/* Équipe */
+.membres { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+.membre { padding: 1.75rem 1.5rem; border-radius: 8px; background: var(--ivoire); border-top: 4px solid var(--vert); }
+.membre__role { font-family: var(--font-titre); font-weight: 600; color: var(--ocre); font-size: .95rem; }
+.membre--bientot { border-top-color: var(--ocre); }
+
+/* Jalons à venir (Actualités) */
+.jalons { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1rem; }
+.jalons li { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(47, 93, 47, .15); }
+.jalons strong { font-family: var(--font-titre); color: var(--vert); }
+
+@media (max-width: 1000px) {
+  .titres-composantes { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .titres-composantes { grid-template-columns: 1fr; }
+  .jalons li { grid-template-columns: 1fr; gap: .25rem; }
+  .boutons-page .bouton, .en-savoir-plus .bouton { width: 100%; text-align: center; }
+  .section { padding-block: 3.5rem; }
+}

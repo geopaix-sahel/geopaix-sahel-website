@@ -1,0 +1,44 @@
+---
+// PAGE « À PROPOS » (français). Version anglaise : src/pages/about.astro
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EnTetePage from '../../components/EnTetePage.astro';
+---
+<BaseLayout title="À propos" lang="fr" description="Qui sommes-nous : une initiative de jeunes pour la paix climatique dans le Nord de la Côte d'Ivoire.">
+  <EnTetePage
+    surtitre="À propos"
+    titre="Quand les satellites aident à prévenir les conflits."
+    intro="GeoPaix-Sahel est une sentinelle numérique communautaire portée par des jeunes pour prévenir les tensions agro-pastorales dans le Nord de la Côte d'Ivoire."
+  />
+
+  <section class="section">
+    <div class="conteneur page-texte">
+      <h2>Qui sommes-nous</h2>
+      <p>GeoPaix-Sahel aide 12 communautés du Nord de la Côte d'Ivoire à repérer tôt les pressions sur l'eau et les pâturages, afin que les Comités Locaux de Paix ouvrent le dialogue avant que les tensions entre agriculteurs et éleveurs ne deviennent violentes.</p>
+      <p>L'initiative est portée par des jeunes et appuyée par le CURAT de l'Université Félix Houphouët-Boigny. Elle a été retenue lauréate Youth4Climate 2026 dans la catégorie Climate, Peace &amp; Security, parmi plus de 2 200 candidatures.</p>
+
+      <h2>Notre principe</h2>
+      <p class="citation">Non pas prédire les conflits, mais les prévenir.</p>
+      <p>Les cartes peuvent devenir des instruments de paix, et les jeunes font partie de la solution.</p>
+
+      <h2>D'où vient l'idée</h2>
+      <blockquote class="recit">
+        <p>Un jour, dans le centre-nord de la Côte d'Ivoire, je visitais le champ du père d'un ami quand un troupeau de bœufs a détruit son manioc et mangé les noix de cajou. Une bagarre a suivi, avec des blessés des deux côtés. J'ai aussi un ami dont le père est éleveur, alors j'ai entendu les deux histoires : des agriculteurs qui perdent leur récolte, des éleveurs qui ne trouvent ni eau ni pâturage pour leurs animaux. Ces conflits se répètent. Je me suis donc demandé ce que je pouvais apporter pour aider à les prévenir et faire des jeunes des acteurs de paix. GeoPaix-Sahel apporte ce qui manque : les cartes et la technologie spatiale. Une carte montre la situation d'un coup d'œil et facilite les décisions, pour les communautés comme pour les responsables locaux. Dans deux ans, j'espère qu'il réduira ces conflits et créera plus de dialogue.</p>
+        <footer>KOFFI Djaha Levix Nadir, fondateur et coordinateur du projet</footer>
+      </blockquote>
+
+      <h2>Ce qui rend notre approche différente</h2>
+      <p>GeoPaix-Sahel réunit trois domaines qui travaillent habituellement séparément : le suivi climatique, le suivi des conflits et la cartographie participative. Il vise la prévention plutôt que la prédiction, et il est conçu pour les usagers locaux, avec les langues locales, la radio et les SMS.</p>
+      <p>Il reconnaît les savoirs pastoraux sous consentement libre, préalable et éclairé, il est porté par des jeunes, il est peu coûteux et libre, et il s'appuie sur les Comités Locaux de Paix existants plutôt que d'en créer de nouveaux.</p>
+
+      <h2>Calendrier</h2>
+      <p>Le projet est prévu sur 24 mois, de 2027 à 2029. Les dates seront confirmées avec Youth4Climate.</p>
+
+      <p class="mention-y4c">Ce projet est soutenu par Youth4Climate, une initiative du Programme des Nations Unies pour le développement (PNUD) et du ministère italien de l'Environnement et de la Sécurité énergétique.</p>
+
+      <p class="boutons-page">
+        <a class="bouton" href="/fr/approach/">Notre approche</a>
+        <a class="bouton bouton--contour" href="/fr/team/">Découvrir l'équipe</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

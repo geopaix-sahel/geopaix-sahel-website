@@ -1,0 +1,40 @@
+---
+// PAGE « ACTUALITÉS » (anglais). Les actualités se modifient dans src/data/actualites.ts
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EnTetePage from '../components/EnTetePage.astro';
+import { actualites } from '../data/actualites';
+const prochaines = [
+  ['2027', 'Selection of the 12 pilot communities and first participatory mapping workshops.'],
+  ['2027 to 2028', 'Recruitment and training of the 150 youth sentinels, and first bulletins on radio and SMS.'],
+  ['2028', 'Public launch of the WebSIG and first preventive dialogues.'],
+  ['2029', 'Open toolbox and regional workshop in Abidjan.'],
+];
+---
+<BaseLayout title="News" description="News from GeoPaix-Sahel.">
+  <EnTetePage surtitre="News" titre="News from the project." intro="Key moments of GeoPaix-Sahel, from the most recent." />
+
+  <section class="section">
+    <div class="conteneur">
+      <div class="cartes">
+        {actualites.en.map((a) => (
+          <article class="carte">
+            <p class="carte__date">{a.date}</p>
+            <h3>{a.titre}</h3>
+            <p>{a.texte}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ivoire">
+    <div class="conteneur page-texte">
+      <p class="surtitre">Coming next</p>
+      <h2>Planned milestones.</h2>
+      <ul class="jalons">
+        {prochaines.map(([quand, quoi]) => <li><strong>{quand}</strong><span>{quoi}</span></li>)}
+      </ul>
+      <p class="note-source gauche">Indicative dates, to be confirmed at the start of the project. Follow us on Instagram, Facebook and LinkedIn for the latest updates.</p>
+    </div>
+  </section>
+</BaseLayout>

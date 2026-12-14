@@ -1,0 +1,8 @@
+---
+// Bouton « En savoir plus / Learn more » sous chaque bloc de l'accueil.
+interface Props { lien: string; lang?: 'en' | 'fr'; texte?: string }
+const { lien, lang = 'en', texte } = Astro.props;
+---
+<p class="en-savoir-plus">
+  <a class="bouton bouton--contour" href={lien}>{texte ?? (lang === 'fr' ? 'En savoir plus' : 'Learn more')}</a>
+</p>

@@ -1,0 +1,33 @@
+---
+// PAGE « ÉQUIPE » (français). Version anglaise : src/pages/team.astro
+// Pour ajouter une personne : copiez un bloc <article class="membre"> ... </article>
+// (avec son accord, et seulement avec des informations vraies).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EnTetePage from '../../components/EnTetePage.astro';
+---
+<BaseLayout title="Équipe" lang="fr" description="Les personnes qui portent GeoPaix-Sahel.">
+  <EnTetePage surtitre="Équipe" titre="Les personnes qui portent GeoPaix-Sahel." intro="Une initiative portée par des jeunes, avec l'appui scientifique de l'Université Félix Houphouët-Boigny." />
+
+  <section class="section">
+    <div class="conteneur">
+      <div class="membres">
+        <article class="membre">
+          <h3>KOFFI Djaha Levix Nadir</h3>
+          <p class="membre__role">Fondateur et coordinateur du projet</p>
+          <p>Géomaticien et doctorant en télédétection et SIG pour le climat à l'Université Félix Houphouët-Boigny, Abidjan.</p>
+        </article>
+        <article class="membre">
+          <h3>CURAT</h3>
+          <p class="membre__role">Appui scientifique</p>
+          <p>Université Félix Houphouët-Boigny, Abidjan.</p>
+        </article>
+        <article class="membre membre--bientot">
+          <h3>150 jeunes sentinelles</h3>
+          <p class="membre__role">À partir de 2027</p>
+          <p>Des jeunes femmes et hommes de 18 à 29 ans issus des 12 communautés pilotes rejoindront le projet comme sentinelles.</p>
+        </article>
+      </div>
+      <p class="note-source">L'équipe complète sera bientôt présentée ici.</p>
+    </div>
+  </section>
+</BaseLayout>

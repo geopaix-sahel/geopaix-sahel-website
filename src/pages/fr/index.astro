@@ -1,119 +1,123 @@
 ---
+// ACCUEIL (français). Résumé du site : chaque bloc renvoie vers sa page complète.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
-
-const composantes = [
-  ['Diagnostic participatif', 'Des ateliers dans 12 communautés pour cartographier avec les habitants les zones sensibles, les couloirs de transhumance et les points d\'eau.'],
-  ['Cartographie et données ouvertes', 'Des indicateurs satellitaires Sentinel-2 et SMAP (végétation, eaux de surface, humidité des sols) mis à jour tous les 10 jours et partagés sur un WebSIG public.'],
-  ['Alerte précoce', 'Des indicateurs de vigilance co-construits et des bulletins mensuels en français, sénoufo, malinké et dioula, diffusés par le WebSIG, SMS et les radios communautaires.'],
-  ['Jeunes sentinelles et dialogue', '150 jeunes de 18 à 29 ans, dont au moins la moitié de femmes, formés avec le WANEP-CI pour appuyer les Comités Locaux de Paix.'],
-  ['Partage des connaissances', 'Une boîte à outils ouverte et un atelier régional à Abidjan avec six pays voisins.'],
-];
-const regions = [
-  ['Bounkani', 'Bouna'], ['Tchologo', 'Ferkessédougou'], ['Poro', 'Korhogo'], ['Bagoué', 'Boundiali'],
-];
-const chiffres = [
-  ['12', 'communautés pilotes'], ['150', 'jeunes sentinelles formées'],
-  ['~5 000', 'bénéficiaires directs'], ['15+', 'bulletins mensuels d\'alerte précoce'],
-];
-const partenaires = ['Youth4Climate · PNUD', 'CURAT · Université Félix Houphouët-Boigny', 'WANEP-CI', 'Comités Locaux de Paix'];
+import EnSavoirPlus from '../../components/EnSavoirPlus.astro';
+import { composantes, regions, objectifs, partenaires } from '../../data/projet';
+import { actualites } from '../../data/actualites';
+const recentes = actualites.fr.slice(0, 3);
 ---
-<BaseLayout title="Accueil" lang="fr">
+<BaseLayout title="Accueil" lang="fr" description="Sentinelle numérique communautaire pour la paix climatique et la résilience dans le Nord de la Côte d'Ivoire.">
   <Hero
     surtitre="Climat · Paix · Résilience"
     titre="La science, l'innovation et le dialogue au service de la paix."
     texte="Construire ensemble des communautés résilientes et des territoires apaisés."
-    bouton1="Découvrir GeoPaix-Sahel" lien1="#about"
-    bouton2="Notre approche" lien2="#approach"
+    bouton1="Découvrir GeoPaix-Sahel" lien1="/fr/about/"
+    bouton2="Notre approche" lien2="/fr/approach/"
   />
 
-  <section class="section" id="about">
+  <section class="section bloc" id="about">
     <div class="conteneur grille-2">
       <div>
         <p class="surtitre">À propos</p>
         <h2>Quand les satellites aident à prévenir les conflits.</h2>
       </div>
       <div>
-        <p>GeoPaix-Sahel aide 12 communautés du Nord de la Côte d'Ivoire à repérer tôt les pressions sur l'eau et les pâturages, afin que les Comités Locaux de Paix ouvrent le dialogue avant que les tensions entre agriculteurs et éleveurs ne deviennent violentes.</p>
-        <p>Notre principe : non pas prédire les conflits, mais les prévenir. L'initiative est portée par des jeunes, appuyée par le CURAT de l'Université Félix Houphouët-Boigny, et a été retenue lauréate Youth4Climate 2026 parmi plus de 2 200 candidatures.</p>
+        <p>GeoPaix-Sahel aide 12 communautés du Nord de la Côte d'Ivoire à repérer tôt les pressions sur l'eau et les pâturages, afin que les Comités Locaux de Paix ouvrent le dialogue avant que les tensions ne deviennent violentes. Notre principe : non pas prédire les conflits, mais les prévenir.</p>
+        <EnSavoirPlus lien="/fr/about/" lang="fr" />
       </div>
     </div>
   </section>
 
-  <section class="section section--ivoire" id="challenge">
+  <section class="section bloc section--ivoire" id="challenge">
     <div class="conteneur grille-2">
       <div>
         <p class="surtitre">Le défi</p>
         <h2>Des terres partagées sous pression croissante.</h2>
       </div>
-      <ul class="liste-defi">
-        <li>Des saisons sèches plus longues réduisent l'eau et le fourrage, pour les agriculteurs comme pour les éleveurs.</li>
-        <li>Les régions frontalières ressentent aussi les effets des crises au Sahel, dont une transhumance non planifiée.</li>
-        <li>Les Comités Locaux de Paix agissent surtout après les incidents, et les couloirs de transhumance manquent dans les systèmes d'information publics.</li>
-        <li>Les jeunes, et surtout les jeunes femmes, sont rarement associés aux décisions locales.</li>
-      </ul>
+      <div>
+        <p>Des saisons sèches plus longues réduisent l'eau et le fourrage, pour les agriculteurs comme pour les éleveurs, alors que les Comités Locaux de Paix agissent surtout après les incidents et que les jeunes sont rarement associés aux décisions locales.</p>
+        <EnSavoirPlus lien="/fr/challenge/" lang="fr" />
+      </div>
     </div>
   </section>
 
-  <section class="section" id="approach">
+  <section class="section bloc" id="approach">
     <div class="conteneur">
       <div class="section-titre">
         <p class="surtitre">Notre approche</p>
-        <h2>Cinq composantes, un seul but : le dialogue avant le conflit.</h2>
+        <h2>Cinq composantes, un seul but : construire une paix durable.</h2>
       </div>
-      <div class="composantes">
-        {composantes.map(([titre, texte], i) => (
-          <div class="composante">
-            <p class="composante__num">0{i + 1}</p>
-            <h3>{titre}</h3>
-            <p>{texte}</p>
-          </div>
-        ))}
-      </div>
+      <ol class="titres-composantes">
+        {composantes.fr.map((c, i) => <li><span>0{i + 1}</span>{c.titre}</li>)}
+      </ol>
+      <EnSavoirPlus lien="/fr/approach/" lang="fr" />
     </div>
   </section>
 
-  <section class="section section--ivoire" id="regions">
+  <section class="section bloc section--ivoire" id="regions">
     <div class="conteneur">
       <div class="section-titre">
         <p class="surtitre">Où nous agissons</p>
         <h2>Quatre régions du Nord de la Côte d'Ivoire.</h2>
       </div>
       <div class="regions">
-        {regions.map(([nom, ville]) => (
+        {regions.map((r) => (
           <div class="region">
-            <h3>{nom}</h3>
-            <p class="region__ville">{ville} · environ 3 communautés</p>
+            <h3>{r.nom}</h3>
+            <p class="region__ville">{r.ville}</p>
           </div>
         ))}
       </div>
+      <EnSavoirPlus lien="/fr/regions/" lang="fr" />
     </div>
   </section>
 
-  <section class="section">
+  <section class="section bloc" id="targets">
     <div class="conteneur">
       <div class="section-titre">
         <p class="surtitre">Nos objectifs</p>
         <h2>Ce que nous visons en 24 mois.</h2>
       </div>
       <div class="chiffres">
-        {chiffres.map(([valeur, libelle]) => (
+        {objectifs.fr.map((o) => (
           <div>
-            <p class="chiffre__valeur">{valeur}</p>
-            <p class="chiffre__libelle">{libelle}</p>
+            <p class="chiffre__valeur">{o.valeur}</p>
+            <p class="chiffre__libelle">{o.libelle}</p>
           </div>
         ))}
       </div>
       <p class="note-source">Objectifs fixés dans le cadre de résultats du projet. Les résultats seront publiés au fur et à mesure de leur vérification.</p>
+      <EnSavoirPlus lien="/fr/approach/#targets" lang="fr" />
     </div>
   </section>
 
-  <section class="section section--ivoire" id="partners">
+  <section class="section bloc section--ivoire" id="news">
     <div class="conteneur">
-      <p class="surtitre" style="text-align:center">Avec le soutien de</p>
-      <div class="partenaires">
-        {partenaires.map((p) => <span>{p}</span>)}
+      <div class="section-titre">
+        <p class="surtitre">Actualités</p>
+        <h2>Les dernières nouvelles.</h2>
       </div>
+      <div class="cartes">
+        {recentes.map((a) => (
+          <article class="carte">
+            <p class="carte__date">{a.date}</p>
+            <h3>{a.titre}</h3>
+            <p>{a.texte}</p>
+          </article>
+        ))}
+      </div>
+      <EnSavoirPlus lien="/fr/news/" texte="Toutes les actualités" />
+    </div>
+  </section>
+
+  <section class="section bloc" id="partners">
+    <div class="conteneur centre">
+      <p class="surtitre">Avec le soutien de</p>
+      <div class="partenaires">
+        {partenaires.fr.map((p) => <span>{p.nom}</span>)}
+      </div>
+      <EnSavoirPlus lien="/fr/partners/" lang="fr" />
     </div>
   </section>
 </BaseLayout>
