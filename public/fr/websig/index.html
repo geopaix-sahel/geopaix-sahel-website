@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebSIG · GeoPaix-Sahel (prototype)</title>
+<meta name="description" content="Prototype du WebSIG GeoPaix-Sahel : suivi communautaire des risques climatiques dans la Bagoué, le Poro, le Tchologo et le Bounkani (nord de la Côte d'Ivoire). Données illustratives.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<!-- Leaflet (carte) et Chart.js (graphique) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+<!-- Polices de la charte : Montserrat (titres) et Open Sans (texte) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/websig/websig.css">
+</head>
+<body>
+
+<!-- EN-TÊTE -->
+<header class="entete">
+  <a class="entete__logo" id="lien-accueil" href="/" aria-label="GeoPaix-Sahel">
+    <img src="/logos/geopaix-sahel-logo.png" alt="GeoPaix-Sahel" width="40" height="40">
+    <span class="entete__titre">
+      <strong>GeoPaix-Sahel</strong>
+      <span data-i18n="sousTitre">Community digital sentinel · WebSIG</span>
+    </span>
+  </a>
+  <div class="entete__actions">
+    <span class="etiquette">PROTOTYPE · v0.9</span>
+    <nav class="langues" aria-label="Language">
+      <a href="/websig/" data-lang="en">EN</a>
+      <a href="/fr/websig/" data-lang="fr">FR</a>
+    </nav>
+    <a class="retour" id="lien-retour" href="/" data-i18n="retour">← Back to website</a>
+  </div>
+</header>
+
+<!-- MENTION OBLIGATOIRE : DONNÉES FICTIVES -->
+<div class="avertissement" role="note">
+  <strong data-i18n="avertTitre">Prototype · illustrative data, not real</strong>
+  <span data-i18n="avertTexte">This demo was built for the Youth4Climate 2026 application. Indicators, alerts, incidents, corridors and charts are examples only. Region boundaries are real.</span>
+</div>
+
+<div class="app">
+
+  <!-- CARTE (en premier sur téléphone) -->
+  <main class="zone-carte">
+    <div id="map" aria-label="Map"></div>
+
+    <div class="carte-pastilles">
+      <div class="pastille"><span class="pastille__label" data-i18n="sourcesPrevues">Planned sources</span><span>Sentinel-2 · SMAP · OSCS</span></div>
+      <div class="pastille"><span class="pastille__label" data-i18n="resolution">Resolution</span><span>10 m</span></div>
+    </div>
+
+    <div class="carte-outils">
+      <div class="boite legende">
+        <div class="boite__titre" data-i18n="legendeTitre">Zone of study</div>
+        <div class="legende__ligne"><span class="carre carre--cible"></span><span data-i18n="legendeCible">Target regions: Bagoué, Poro, Tchologo, Bounkani</span></div>
+        <div class="legende__ligne"><span class="carre carre--autre"></span><span data-i18n="legendeAutre">Other regions of Côte d'Ivoire</span></div>
+        <div class="boite__titre boite__titre--espace" data-i18n="legendePression">Resource pressure index (illustrative)</div>
+        <div class="legende__niveaux">
+          <span><i class="point point--stable"></i><span data-i18n="stable">Stable</span></span>
+          <span><i class="point point--vigilance"></i><span data-i18n="vigilance">Watch</span></span>
+          <span><i class="point point--critique"></i><span data-i18n="critique">Critical</span></span>
+        </div>
+      </div>
+
+      <div class="boite curseur-temps">
+        <div class="curseur-temps__entete">
+          <span class="curseur-temps__mois" id="slider-month">April 2026</span>
+          <span class="curseur-temps__saison" id="slider-meta">Dry season</span>
+        </div>
+        <input type="range" min="0" max="11" value="3" class="curseur" id="time-slider" aria-label="Month">
+        <div class="curseur-temps__graduations" id="slider-ticks"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- PANNEAU GAUCHE : COUCHES + RÉGIONS -->
+  <aside class="panneau panneau--gauche">
+    <section class="bloc">
+      <h2 class="bloc__titre"><span data-i18n="regionsTitre">4 target regions</span><span class="compteur" data-i18n="communautes12">12 communities</span></h2>
+      <div id="region-list"></div>
+    </section>
+
+    <section class="bloc">
+      <h2 class="bloc__titre"><span data-i18n="couchesTitre">Map layers</span></h2>
+      <div class="couche couche--bientot">
+        <span class="couche__couleur" style="background:#2F5D2F"></span>
+        <span class="couche__nom" data-i18n="coucheNdvi">NDVI · Forage biomass</span>
+        <span class="bientot" data-i18n="bientot">coming soon</span>
+      </div>
+      <div class="couche couche--bientot">
+        <span class="couche__couleur" style="background:#3E7CA6"></span>
+        <span class="couche__nom" data-i18n="coucheNdwi">NDWI · Surface water</span>
+        <span class="bientot" data-i18n="bientot">coming soon</span>
+      </div>
+      <div class="couche couche--bientot">
+        <span class="couche__couleur" style="background:#633A20"></span>
+        <span class="couche__nom" data-i18n="coucheSmap">SMAP · Soil moisture</span>
+        <span class="bientot" data-i18n="bientot">coming soon</span>
+      </div>
+      <button type="button" class="couche actif" data-layer="communities" aria-pressed="true">
+        <span class="couche__couleur" style="background:#2F5D2F;border-radius:50%"></span>
+        <span class="couche__nom" data-i18n="coucheLocalites">Example localities</span>
+        <span class="interrupteur"></span>
+      </button>
+      <button type="button" class="couche" data-layer="corridors" aria-pressed="false">
+        <span class="couche__couleur" style="background:#F2B134"></span>
+        <span class="couche__nom" data-i18n="coucheCouloirs">Transhumance corridors (illustrative)</span>
+        <span class="interrupteur"></span>
+      </button>
+      <button type="button" class="couche" data-layer="incidents" aria-pressed="false">
+        <span class="couche__couleur" style="background:#A63D2A"></span>
+        <span class="couche__nom" data-i18n="coucheIncidents">Incidents (illustrative)</span>
+        <span class="interrupteur"></span>
+      </button>
+    </section>
+  </aside>
+
+  <!-- PANNEAU DROIT : INDICATEURS + ALERTES -->
+  <aside class="panneau panneau--droit">
+    <section class="bloc">
+      <h2 class="bloc__titre"><span data-i18n="indicTitre">Regional indicators</span><span class="compteur" id="region-display">Bounkani</span></h2>
+      <p class="note" data-i18n="indicNote">Example values, not measurements.</p>
+      <div class="stats">
+        <div class="stat"><div class="stat__valeur" id="stat-ndvi">0.34</div><div class="stat__label" data-i18n="statNdvi">Forage NDVI</div></div>
+        <div class="stat"><div class="stat__valeur" id="stat-water">12%</div><div class="stat__label" data-i18n="statEau">Surface water</div></div>
+        <div class="stat"><div class="stat__valeur" id="stat-smap">0.18</div><div class="stat__label" data-i18n="statSols">Soil moisture</div></div>
+        <div class="stat"><div class="stat__valeur" id="stat-pressure">7.2</div><div class="stat__label" data-i18n="statPression">Pressure index</div></div>
+      </div>
+    </section>
+
+    <section class="bloc">
+      <h2 class="bloc__titre"><span data-i18n="graphTitre">NDVI over 12 months (example)</span></h2>
+      <div class="graphique"><canvas id="trend-chart"></canvas></div>
+    </section>
+
+    <section class="bloc">
+      <h2 class="bloc__titre"><span data-i18n="alertesTitre">Early alerts (examples)</span></h2>
+      <div id="alert-list"></div>
+    </section>
+
+    <section class="bloc">
+      <h2 class="bloc__titre"><span data-i18n="objectifsTitre">Project targets</span></h2>
+      <div class="objectifs">
+        <div><strong>150</strong><span data-i18n="objSentinelles">youth sentinels to train</span></div>
+        <div><strong>12</strong><span data-i18n="objCommunautes">communities</span></div>
+        <div><strong>4</strong><span data-i18n="objRegions">regions</span></div>
+        <div><strong data-i18n="objNombre">~5,000</strong><span data-i18n="objBeneficiaires">beneficiaries</span></div>
+      </div>
+      <p class="note" data-i18n="objNote">Targets from the Youth4Climate 2026 proposal, not results.</p>
+    </section>
+
+    <blockquote class="citation">
+      <p data-i18n="citation">“It is not about predicting conflicts. It is about preventing them.”</p>
+      <footer data-i18n="citationAuteur">Ethical stance of the project</footer>
+    </blockquote>
+
+    <p class="sources" data-i18n-html="sources">Boundaries: Overture Maps Foundation, from OpenStreetMap (ODbL), simplified. Basemaps: OpenStreetMap contributors; Esri World Imagery.</p>
+  </aside>
+</div>
+
+<script src="/websig/websig.js"></script>
+</body>
+</html>
