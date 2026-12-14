@@ -111,3 +111,25 @@ img { max-width: 100%; height: auto; display: block; }
   .composante, .composante + .composante { padding: 1.5rem 0; border-left: none; border-bottom: 1px solid rgba(47, 93, 47, .2); }
   .regions, .chiffres { grid-template-columns: repeat(2, 1fr); }
 }
+/* Version téléphone */
+.entete__burger { display: none; }
+@media (max-width: 900px) {
+  body .entete { position: sticky; top: 0; z-index: 50; background: var(--blanc); }
+  body .entete__barre { position: relative; display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: nowrap; }
+  body .entete__actions { display: flex; align-items: center; gap: .5rem; margin-left: auto; }
+  body .entete__websig { padding: .5em .9em; font-size: .9rem; }
+  body .entete__burger { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; padding: 10px; background: none; border: 1px solid rgba(47, 93, 47, .3); border-radius: 6px; cursor: pointer; }
+  body .entete__burger span { display: block; height: 2px; background: var(--vert); border-radius: 2px; }
+  body .entete__nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: var(--blanc); padding: .5rem var(--marge) 1rem; border-bottom: 2px solid var(--vert); overflow: visible; }
+  body .entete__nav.ouvert { display: flex; }
+  body .entete__nav a { padding: .85rem 0; font-size: 1.05rem; white-space: nowrap; border-bottom: 1px solid rgba(47, 93, 47, .12); }
+}
+@media (max-width: 700px) {
+  body .hero { display: block; min-height: 0; padding: 55vh 0 0; background-size: auto 55vh; background-repeat: no-repeat; background-position: center top; background-color: var(--ivoire); }
+  body .hero .hero__voile { display: none; }
+  body .hero .hero__contenu { max-width: none; margin: 0; border-radius: 0; background: var(--ivoire); backdrop-filter: none; padding: 1.75rem 1.25rem 2rem; }
+  body .hero .hero__titre { font-size: 1.6rem; }
+  body .hero .hero__texte { font-size: 1rem; }
+  body .hero .hero__boutons { gap: .5rem; margin-top: 1.25rem; }
+  body .hero .hero__boutons .bouton { font-size: .95rem; padding: .65em 1.2em; }
+}

@@ -11,7 +11,7 @@ const menu = lang === 'fr'
 <header class="entete">
   <div class="entete__barre conteneur">
     <a class="entete__logo" href={base + '/'} aria-label="GeoPaix-Sahel, accueil"></a>
-    <nav class="entete__nav" aria-label="Menu">
+    <nav class="entete__nav" id="menu-principal" aria-label="Menu">
       {menu.map(([texte, lien]) => <a href={lien}>{texte}</a>)}
     </nav>
     <div class="entete__actions">
@@ -20,6 +20,24 @@ const menu = lang === 'fr'
         <a href="/fr/" class={lang === 'fr' ? 'actif' : ''}>FR</a>
       </div>
       <a class="bouton entete__websig" href={base + '/websig/'}>WebSIG</a>
+      <button class="entete__burger" type="button" aria-label={lang === 'fr' ? 'Ouvrir le menu' : 'Open menu'} aria-expanded="false" aria-controls="menu-principal">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </div>
 </header>
+
+<script>
+  const bouton = document.querySelector('.entete__burger');
+  const nav = document.getElementById('menu-principal');
+  bouton?.addEventListener('click', () => {
+    const ouvert = nav?.classList.toggle('ouvert') ?? false;
+    bouton.setAttribute('aria-expanded', String(ouvert));
+  });
+  nav?.querySelectorAll('a').forEach((lien) =>
+    lien.addEventListener('click', () => {
+      nav.classList.remove('ouvert');
+      bouton?.setAttribute('aria-expanded', 'false');
+    })
+  );
+</script>
