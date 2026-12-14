@@ -218,3 +218,6 @@ img { max-width: 100%; height: auto; display: block; }
   .formulaire__ligne { grid-template-columns: 1fr; }
   .formulaire .bouton { width: 100%; justify-self: stretch; }
 }
+/* Photos de l'équipe */
+.membre__photo { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 1.25rem; border: 3px solid var(--blanc); }
+.membre__lien { margin: .75rem 0 0; font-family: var(--font-titre); font-weight: 600; }
