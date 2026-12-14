@@ -5,20 +5,63 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
-interface Props { title: string; description?: string; lang?: 'en' | 'fr'; }
-const {
-  title,
-  description = "Community digital sentinel for climate peace and resilience in northern Côte d'Ivoire.",
-  lang = 'en',
-} = Astro.props;
+interface Props { title: string; description?: string; lang?: 'en' | 'fr'; image?: string; }
+const { title, lang = 'en', image = '/images/partage-geopaix-sahel.png' } = Astro.props;
+
+// Phrase par défaut si la page n'en donne pas (selon la langue)
+const descriptionParDefaut = {
+  en: "Community digital sentinel for climate peace and resilience in northern Côte d'Ivoire.",
+  fr: "Sentinelle numérique communautaire pour la paix climatique et la résilience dans le Nord de la Côte d'Ivoire.",
+};
+const description = Astro.props.description ?? descriptionParDefaut[lang];
+
+// Aperçu de partage (WhatsApp, LinkedIn, Facebook, X).
+// L'adresse de base vient de "site" dans astro.config.mjs.
+const titreComplet = `${title} | GeoPaix-Sahel`;
+const adressePage = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+const adresseImage = new URL(image, Astro.site ?? Astro.url).href;
+const locale = lang === 'fr' ? 'fr_FR' : 'en_US';
+const texteImage = lang === 'fr'
+  ? "Logo GeoPaix-Sahel. La science, l'innovation et le dialogue au service de la paix."
+  : 'GeoPaix-Sahel logo. Science, innovation and dialogue for peace.';
+const localeAutre = lang === 'fr' ? 'en_US' : 'fr_FR';
 ---
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} | GeoPaix-Sahel</title>
+    <title>{titreComplet}</title>
     <meta name="description" content={description} />
+
+    <!-- Icônes (logo GeoPaix-Sahel) -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#2F5D2F" />
+
+    <!-- Aperçu de partage : Open Graph (WhatsApp, LinkedIn, Facebook) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GeoPaix-Sahel" />
+    <meta property="og:title" content={titreComplet} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={adressePage} />
+    <meta property="og:image" content={adresseImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content={texteImage} />
+    <meta property="og:locale" content={locale} />
+    <meta property="og:locale:alternate" content={localeAutre} />
+
+    <!-- Aperçu de partage : X (Twitter) -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titreComplet} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={adresseImage} />
+    <meta name="twitter:image:alt" content={texteImage} />
   </head>
   <body>
     <Header lang={lang} />
