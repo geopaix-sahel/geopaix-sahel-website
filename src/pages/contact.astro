@@ -2,6 +2,7 @@
 // PAGE « CONTACT » (anglais). Version française : src/pages/fr/contact.astro
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EnTetePage from '../components/EnTetePage.astro';
+import FormulaireContact from '../components/FormulaireContact.astro';
 ---
 <BaseLayout title="Contact" description="Contact GeoPaix-Sahel.">
   <EnTetePage surtitre="Contact" titre="Let's talk." intro="For partnerships, media requests or any question about the project, write to us." />
@@ -28,4 +29,6 @@ import EnTetePage from '../components/EnTetePage.astro';
       </article>
     </div>
   </section>
+
+  <FormulaireContact />
 </BaseLayout>

@@ -1,0 +1,36 @@
+---
+// FORMULAIRE DE CONTACT. Les messages passent par Formspree et arrivent sur geopaixsahel@gmail.com.
+// Pour changer de formulaire Formspree, modifiez seulement l'adresse ci-dessous.
+interface Props { lang?: 'en' | 'fr' }
+const { lang = 'en' } = Astro.props;
+const fr = lang === 'fr';
+const adresse = 'https://formspree.io/f/mgayyokj';
+const t = fr
+  ? { titre: 'Écrivez-nous', nom: 'Votre nom', email: 'Votre e-mail', organisation: 'Organisation (facultatif)', sujet: 'Sujet', message: 'Votre message', envoyer: 'Envoyer le message', note: 'Vos informations servent uniquement à vous répondre. Voir nos mentions légales.', lienNote: '/fr/mentions-legales/', objet: 'Nouveau message depuis le site (FR)', sujets: ['Partenariat', 'Médias et presse', 'Rejoindre le projet', 'Autre question'] }
+  : { titre: 'Write to us', nom: 'Your name', email: 'Your email', organisation: 'Organisation (optional)', sujet: 'Subject', message: 'Your message', envoyer: 'Send message', note: 'Your information is used only to reply to you. See our legal notice.', lienNote: '/legal/', objet: 'New message from the website (EN)', sujets: ['Partnership', 'Media and press', 'Join the project', 'Other question'] };
+---
+<section class="section section--ivoire" id="formulaire">
+  <div class="conteneur formulaire-bloc">
+    <h2>{t.titre}</h2>
+    <form class="formulaire" action={adresse} method="POST">
+      <input type="hidden" name="_subject" value={t.objet} />
+      <input type="hidden" name="langue" value={lang} />
+      <p class="formulaire__piege" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></p>
+      <div class="formulaire__ligne">
+        <label>{t.nom}<input type="text" name="nom" required autocomplete="name" /></label>
+        <label>{t.email}<input type="email" name="email" required autocomplete="email" /></label>
+      </div>
+      <div class="formulaire__ligne">
+        <label>{t.organisation}<input type="text" name="organisation" autocomplete="organization" /></label>
+        <label>{t.sujet}
+          <select name="sujet">
+            {t.sujets.map((s) => <option>{s}</option>)}
+          </select>
+        </label>
+      </div>
+      <label>{t.message}<textarea name="message" rows="6" required></textarea></label>
+      <button type="submit" class="bouton">{t.envoyer}</button>
+      <p class="formulaire__note"><a href={t.lienNote}>{t.note}</a></p>
+    </form>
+  </div>
+</section>
