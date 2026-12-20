@@ -3,6 +3,7 @@
 // Pas de logos de partenaires sans leur accord écrit.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EnTetePage from '../components/EnTetePage.astro';
+import LogosY4C from '../components/LogosY4C.astro';
 import { partenaires } from '../data/projet';
 ---
 <BaseLayout title="Partners" description="The organisations that support GeoPaix-Sahel.">
@@ -18,7 +19,7 @@ import { partenaires } from '../data/projet';
           </article>
         ))}
       </div>
-      <p class="mention-y4c centre">This project is supported by Youth4Climate, an initiative of the United Nations Development Programme (UNDP) and the Italian Ministry of Environment and Energy Security.</p>
+      <LogosY4C />
     </div>
   </section>
 

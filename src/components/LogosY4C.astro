@@ -1,0 +1,22 @@
+---
+// BLOC YOUTH4CLIMATE (page Partenaires, EN et FR).
+// Fichiers officiels Y4C, utilisés tels quels (jamais redessinés ni recolorés).
+// Règle Y4C : seul le logo Youth4Climate est autorisé (pas de logo PNUD ni MASE).
+interface Props { lang?: 'en' | 'fr' }
+const { lang = 'en' } = Astro.props;
+const fr = lang === 'fr';
+---
+<div class="y4c">
+  <p class="surtitre">{fr ? 'Avec le soutien de' : 'Supported by'}</p>
+  <div class="y4c__logos">
+    <div class="y4c__case y4c__case--clair">
+      <img src="/logos/y4c/y4c-principal.png" width="480" height="480" alt="Youth4Climate" />
+    </div>
+    <div class="y4c__case">
+      <img src="/logos/y4c/y4c-cps-texte.svg" width="1080" height="1080" alt="Youth4Climate, Climate, Peace & Security" />
+    </div>
+  </div>
+  <p class="y4c__mention">{fr
+    ? "Ce projet est soutenu par Youth4Climate, une initiative du Programme des Nations Unies pour le développement (PNUD) et du ministère italien de l'Environnement et de la Sécurité énergétique."
+    : 'This project is supported by Youth4Climate, an initiative of the United Nations Development Programme (UNDP) and the Italian Ministry of Environment and Energy Security.'}</p>
+</div>

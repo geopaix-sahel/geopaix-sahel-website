@@ -221,3 +221,19 @@ img { max-width: 100%; height: auto; display: block; }
 /* Photos de l'équipe */
 .membre__photo { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 1.25rem; border: 3px solid var(--blanc); }
 .membre__lien { margin: .75rem 0 0; font-family: var(--font-titre); font-weight: 600; }
+
+/* ===== Logos Youth4Climate (fichiers officiels, jamais modifiés) ===== */
+.y4c { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(47, 93, 47, .15); text-align: center; }
+.y4c__logos { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: clamp(1rem, 4vw, 2.5rem); margin: 1rem 0 1.5rem; }
+.y4c__case { --t: clamp(140px, 40vw, 220px); width: var(--t); height: var(--t); flex: 0 0 auto; border-radius: 8px; overflow: hidden; }
+.y4c__case img { display: block; width: 100%; height: 100%; max-width: none; object-fit: contain; }
+.y4c__case--clair { background: var(--blanc); padding: calc(var(--t) * .14); border: 1px solid rgba(47, 93, 47, .12); }
+.y4c__mention { max-width: 46rem; margin: 0 auto; font-size: .9rem; color: var(--texte-doux); }
+
+.pied__soutien { display: inline-flex; flex-direction: column; gap: .5rem; margin-top: 1.25rem; text-decoration: none; }
+.pied__soutien-texte { font-family: var(--font-titre); font-weight: 600; text-transform: uppercase; letter-spacing: .12em; font-size: .7rem; color: var(--or); }
+.pied__soutien-logos { display: flex; align-items: center; gap: .75rem; }
+.pied__pastille { display: block; width: 56px; height: 56px; padding: 8px; background: var(--ivoire); border-radius: 6px; }
+.pied__pastille img, .pied__cps { display: block; width: 100%; height: 100%; object-fit: contain; }
+.pied__cps { width: 56px; height: 56px; border-radius: 6px; }
+.pied__soutien:hover .pied__soutien-texte { color: var(--ivoire); }

@@ -20,6 +20,13 @@ const icone = (nom: string) => {
       <p class="pied__y4c">{fr
         ? 'Initiative lauréate Youth4Climate 2026 · Climate, Peace & Security'
         : 'Youth4Climate 2026 laureate initiative · Climate, Peace & Security'}</p>
+      <a class="pied__soutien" href={fr ? '/fr/partners/' : '/partners/'} aria-label={fr ? 'Avec le soutien de Youth4Climate' : 'Supported by Youth4Climate'}>
+        <span class="pied__soutien-texte">{fr ? 'Avec le soutien de' : 'Supported by'}</span>
+        <span class="pied__soutien-logos">
+          <span class="pied__pastille"><img src="/logos/y4c/y4c-principal.png" width="480" height="480" alt="Youth4Climate" loading="lazy" decoding="async" /></span>
+          <img class="pied__cps" src="/logos/y4c/y4c-cps.svg" width="1080" height="1080" alt="Climate, Peace & Security" loading="lazy" decoding="async" />
+        </span>
+      </a>
     </div>
     <div>
       <p class="pied__titre">Contact</p>
