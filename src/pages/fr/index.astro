@@ -3,7 +3,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import EnSavoirPlus from '../../components/EnSavoirPlus.astro';
-import { composantes, regions, objectifs, partenaires } from '../../data/projet';
+import LogosY4C from '../../components/LogosY4C.astro';
+import { composantes, regions, objectifs } from '../../data/projet';
 import { actualites } from '../../data/actualites';
 const recentes = actualites.fr.slice(0, 3);
 ---
@@ -113,10 +114,7 @@ const recentes = actualites.fr.slice(0, 3);
 
   <section class="section bloc" id="partners">
     <div class="conteneur centre">
-      <p class="surtitre">Avec le soutien de</p>
-      <div class="partenaires">
-        {partenaires.fr.map((p) => <span>{p.nom}</span>)}
-      </div>
+      <LogosY4C lang="fr" />
       <EnSavoirPlus lien="/fr/partners/" lang="fr" />
     </div>
   </section>
