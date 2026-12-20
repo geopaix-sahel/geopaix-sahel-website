@@ -1,0 +1,16 @@
+---
+// PAGE « GALERIE » (anglais). Les photos se modifient dans src/data/galerie.ts
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EnTetePage from '../components/EnTetePage.astro';
+import Galerie from '../components/Galerie.astro';
+---
+<BaseLayout title="Gallery" description="Photos of GeoPaix-Sahel at the Youth4Climate 2026 Study Tour in Italy and the Youth4Capacity Action Lab in Bonn.">
+  <EnTetePage surtitre="Gallery" titre="The project in pictures." intro="Youth4Climate 2026 Study Tour in Italy and Youth4Capacity Action Lab in Bonn, October 2026." />
+
+  <section class="section">
+    <div class="conteneur">
+      <Galerie lang="en" />
+      <p class="note-source gauche">Photos are reproduced without retouching, with the credit of their source. Tap a photo to enlarge it.</p>
+    </div>
+  </section>
+</BaseLayout>

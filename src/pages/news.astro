@@ -2,6 +2,7 @@
 // PAGE « ACTUALITÉS » (anglais). Les actualités se modifient dans src/data/actualites.ts
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EnTetePage from '../components/EnTetePage.astro';
+import CarteActualite from '../components/CarteActualite.astro';
 import { actualites } from '../data/actualites';
 const prochaines = [
   ['2027', 'Selection of the 12 pilot communities and first participatory mapping workshops.'],
@@ -17,11 +18,7 @@ const prochaines = [
     <div class="conteneur">
       <div class="cartes">
         {actualites.en.map((a) => (
-          <article class="carte">
-            <p class="carte__date">{a.date}</p>
-            <h3>{a.titre}</h3>
-            <p>{a.texte}</p>
-          </article>
+          <CarteActualite a={a} />
         ))}
       </div>
     </div>

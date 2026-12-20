@@ -1,0 +1,19 @@
+---
+// Carte d'une actualité (accueil et page Actualités), avec sa photo si elle existe.
+import type { Actualite } from '../data/actualites';
+interface Props { a: Actualite }
+const { a } = Astro.props;
+---
+<article class={a.image ? 'carte carte--photo' : 'carte'}>
+  {a.image && (
+    <figure class={a.image.contenir ? 'carte__image carte__image--contenir' : 'carte__image'}>
+      <img src={a.image.src} alt={a.image.alt} width={a.image.largeur} height={a.image.hauteur} loading="lazy" decoding="async" />
+      {a.image.credit && <figcaption>{a.image.credit}</figcaption>}
+    </figure>
+  )}
+  <div class="carte__corps">
+    <p class="carte__date">{a.date}</p>
+    <h3>{a.titre}</h3>
+    <p>{a.texte}</p>
+  </div>
+</article>

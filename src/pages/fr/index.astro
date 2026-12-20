@@ -5,6 +5,7 @@ import Hero from '../../components/Hero.astro';
 import EnSavoirPlus from '../../components/EnSavoirPlus.astro';
 import LogosY4C from '../../components/LogosY4C.astro';
 import { composantes, regions, objectifs } from '../../data/projet';
+import CarteActualite from '../../components/CarteActualite.astro';
 import { actualites } from '../../data/actualites';
 const recentes = actualites.fr.slice(0, 3);
 ---
@@ -101,11 +102,7 @@ const recentes = actualites.fr.slice(0, 3);
       </div>
       <div class="cartes">
         {recentes.map((a) => (
-          <article class="carte">
-            <p class="carte__date">{a.date}</p>
-            <h3>{a.titre}</h3>
-            <p>{a.texte}</p>
-          </article>
+          <CarteActualite a={a} />
         ))}
       </div>
       <EnSavoirPlus lien="/fr/news/" texte="Toutes les actualités" />

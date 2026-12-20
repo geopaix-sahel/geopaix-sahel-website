@@ -7,9 +7,11 @@ const { lang = 'en' } = Astro.props;
 const base = lang === 'fr' ? '/fr' : '';
 const menu = lang === 'fr'
   ? [['Accueil', '/'], ['À propos', '/about/'], ['Le défi', '/challenge/'], ['Approche', '/approach/'], ['Régions', '/regions/'],
-     ['Actualités', '/news/'], ['Équipe', '/team/'], ['Partenaires', '/partners/'], ['Contact', '/contact/']]
+     ['Actualités', '/news/'], ['Galerie', '/gallery/'],
+     ['Équipe', '/team/'], ['Partenaires', '/partners/'], ['Contact', '/contact/']]
   : [['Home', '/'], ['About', '/about/'], ['Challenge', '/challenge/'], ['Approach', '/approach/'], ['Regions', '/regions/'],
-     ['News', '/news/'], ['Team', '/team/'], ['Partners', '/partners/'], ['Contact', '/contact/']];
+     ['News', '/news/'], ['Gallery', '/gallery/'],
+     ['Team', '/team/'], ['Partners', '/partners/'], ['Contact', '/contact/']];
 
 // Bouton de langue : ouvre la même page dans l'autre langue.
 const chemin = Astro.url.pathname.replace(/\/$/, '') || '/';

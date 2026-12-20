@@ -1,0 +1,27 @@
+---
+// Grille de la page Galerie. Les photos se modifient dans src/data/galerie.ts
+// Agrandissement simple, sans bibliothèque : un clic ouvre la grande version de la photo.
+import { galerie } from '../data/galerie';
+interface Props { lang: 'en' | 'fr' }
+const { lang } = Astro.props;
+const ouvrir = lang === 'fr' ? 'Agrandir la photo' : 'Enlarge photo';
+---
+<div class="galerie">
+  {galerie.map((p) => (
+    <figure class="galerie__photo">
+      <a href={p.grande ?? p.petite} target="_blank" rel="noopener" aria-label={`${ouvrir} : ${p.legende[lang]}`}>
+        <img
+          src={p.petite}
+          srcset={p.grande ? `${p.petite} 640w, ${p.grande} 1200w` : undefined}
+          sizes={p.grande ? '(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 400px' : undefined}
+          width={p.largeur} height={p.hauteur}
+          alt={p.alt[lang]} loading="lazy" decoding="async" />
+      </a>
+      <figcaption>
+        <span class="galerie__legende">{p.legende[lang]}</span>
+        <span class="galerie__infos">{p.lieu[lang]} · {p.date[lang]}</span>
+        <span class="galerie__credit">{p.credit[lang]}</span>
+      </figcaption>
+    </figure>
+  ))}
+</div>

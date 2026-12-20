@@ -237,3 +237,26 @@ img { max-width: 100%; height: auto; display: block; }
 .pied__pastille img, .pied__cps { display: block; width: 100%; height: 100%; object-fit: contain; }
 .pied__cps { width: 56px; height: 56px; border-radius: 6px; }
 .pied__soutien:hover .pied__soutien-texte { color: var(--ivoire); }
+
+/* Cartes d'actualités avec photo */
+.carte--photo { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.carte__image { position: relative; margin: 0; aspect-ratio: 3 / 2; background: var(--blanc); }
+.carte__image img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.carte__image--contenir img { object-fit: contain; padding: 1.25rem; }
+.carte__image figcaption { position: absolute; left: 0; bottom: 0; padding: .2rem .5rem; font-size: .7rem; line-height: 1.4; color: var(--blanc); background: rgba(31, 42, 31, .6); }
+.carte__corps { padding: 1.5rem 1.5rem 1.75rem; }
+.carte__corps p:last-child { margin-bottom: 0; }
+
+/* Page Galerie */
+.galerie { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 1.5rem; }
+.galerie__photo { margin: 0; }
+.galerie__photo a { display: block; border-radius: 8px; overflow: hidden; background: var(--ivoire); }
+.galerie__photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; transition: opacity .2s; }
+.galerie__photo a:hover img, .galerie__photo a:focus-visible img { opacity: .88; }
+.galerie__photo a:focus-visible { outline: 3px solid var(--ocre); outline-offset: 3px; }
+.galerie__photo figcaption { display: flex; flex-direction: column; gap: .15rem; padding-top: .75rem; border-top: 3px solid var(--vert); margin-top: .75rem; }
+.galerie__legende { font-family: var(--font-titre); font-weight: 600; color: var(--vert); line-height: 1.35; }
+.galerie__infos { font-size: .9rem; color: var(--texte-doux); }
+.galerie__credit { font-size: .8rem; color: var(--ocre); }
+@media (max-width: 1000px) { .galerie { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .galerie { grid-template-columns: 1fr; gap: 2rem; } }
