@@ -17,7 +17,9 @@ const description = Astro.props.description ?? descriptionParDefaut[lang];
 
 // Aperçu de partage (WhatsApp, LinkedIn, Facebook, X).
 // L'adresse de base vient de "site" dans astro.config.mjs.
-const titreComplet = `${title} | GeoPaix-Sahel`;
+// Sur l'accueil, le nom du projet passe en premier (utile quand on cherche « GeoPaix-Sahel »).
+const estAccueil = ['/', '/fr', '/fr/'].includes(Astro.url.pathname);
+const titreComplet = estAccueil ? `GeoPaix-Sahel | ${title}` : `${title} | GeoPaix-Sahel`;
 const adressePage = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
 const adresseImage = new URL(image, Astro.site ?? Astro.url).href;
 const locale = lang === 'fr' ? 'fr_FR' : 'en_US';
@@ -25,6 +27,37 @@ const texteImage = lang === 'fr'
   ? "Logo GeoPaix-Sahel. La science, l'innovation et le dialogue au service de la paix."
   : 'GeoPaix-Sahel logo. Science, innovation and dialogue for peace.';
 const localeAutre = lang === 'fr' ? 'en_US' : 'fr_FR';
+
+// Carte d'identité du projet pour Google (accueil seulement) : nom, logo et réseaux officiels.
+const racine = new URL('/', Astro.site ?? Astro.url).href;
+const identite = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${racine}#website`,
+      name: 'GeoPaix-Sahel',
+      alternateName: ['GeoPaix Sahel', 'geopaix-sahel.org'],
+      url: racine,
+      inLanguage: ['en', 'fr'],
+      publisher: { '@id': `${racine}#organization` },
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${racine}#organization`,
+      name: 'GeoPaix-Sahel',
+      url: racine,
+      logo: new URL('/icon-512.png', racine).href,
+      description: descriptionParDefaut[lang],
+      email: 'geopaixsahel@gmail.com',
+      sameAs: [
+        'https://www.instagram.com/geopaix.sahel/',
+        'https://www.facebook.com/profile.php?id=61597608504546',
+        'https://www.linkedin.com/company/geopaix-sahel/',
+      ],
+    },
+  ],
+});
 ---
 <!doctype html>
 <html lang={lang}>
@@ -36,6 +69,9 @@ const localeAutre = lang === 'fr' ? 'en_US' : 'fr_FR';
 
     <!-- Adresse officielle de la page (évite les doublons dans Google) -->
     <link rel="canonical" href={adressePage} />
+
+    <!-- Identité du projet pour Google -->
+    {estAccueil && <script is:inline type="application/ld+json" set:html={identite} />}
 
     <!-- Icônes (logo GeoPaix-Sahel) -->
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
