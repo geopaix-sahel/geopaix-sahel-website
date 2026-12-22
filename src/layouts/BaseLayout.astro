@@ -34,6 +34,9 @@ const localeAutre = lang === 'fr' ? 'en_US' : 'fr_FR';
     <title>{titreComplet}</title>
     <meta name="description" content={description} />
 
+    <!-- Adresse officielle de la page (évite les doublons dans Google) -->
+    <link rel="canonical" href={adressePage} />
+
     <!-- Icônes (logo GeoPaix-Sahel) -->
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
